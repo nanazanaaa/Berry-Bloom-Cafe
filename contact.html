@@ -205,31 +205,35 @@
                 </div>
             </div>
 
-            <form action="#" method="POST" onsubmit="handleFormSubmit(event)">
+            <form action="https://formsubmit.co/ctaleyea15@gmail.com" method="POST">
+                <input type="hidden" name="_subject" value="New Message from Berry Bloom Cafe Website!">
+                <input type="hidden" name="_captcha" value="false">
+                <input type="hidden" name="_template" value="table">
+
                 <ol class="form-ordered-list">
                     <li class="form-list-item">
                         <label for="name">Name <span class="req">*</span></label>
                         <div class="input-box">
-                            <input type="text" id="name" name="name" placeholder="Enter your name" required>
+                            <input type="text" id="name" name="Name" placeholder="Enter your name" required>
                         </div>
                     </li>
 
                     <li class="form-list-item">
                         <label for="email">Email <span class="req">*</span></label>
                         <div class="input-box">
-                            <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                            <input type="email" id="email" name="Email" placeholder="Enter your email" required>
                         </div>
                     </li>
 
                     <li class="form-list-item">
                         <label for="subject">Subject <span class="req">*</span></label>
                         <div class="input-box">
-                            <select id="subject" name="subject" required>
+                            <select id="subject" name="Subject" required>
                                 <option value="" disabled selected>Select a subject</option>
-                                <option value="general">General Inquiry</option>
-                                <option value="reservation">Table Reservation</option>
-                                <option value="feedback">Customer Feedback</option>
-                                <option value="catering">Events & Catering</option>
+                                <option value="General Inquiry">General Inquiry</option>
+                                <option value="Table Reservation">Table Reservation</option>
+                                <option value="Customer Feedback">Customer Feedback</option>
+                                <option value="Events & Catering">Events & Catering</option>
                             </select>
                         </div>
                     </li>
@@ -237,7 +241,7 @@
                     <li class="form-list-item">
                         <label for="message">Your Message <span class="req">*</span></label>
                         <div class="input-box">
-                            <textarea id="message" name="message" rows="4" placeholder="Type your message here..." required></textarea>
+                            <textarea id="message" name="Message" rows="4" placeholder="Type your message here..." required></textarea>
                         </div>
                     </li>
                 </ol>
@@ -270,7 +274,6 @@
         </div>
     </section>
 
-    <!-- FOOTER -->
     <footer class="footer">
         <div class="container footer-wrapper">
             <div class="footer-top">
@@ -299,7 +302,6 @@
     </footer>
 
     <div class="accessibility-panel" id="accessibilityPanel">
-
         <button type="button"
                 class="accessibility-toggle"
                 onclick="toggleAccessibility()"
@@ -309,7 +311,6 @@
         </button>
 
         <div class="accessibility-content hidden" id="accessibilityContent">
-
             <h3>Display Settings</h3>
 
             <button type="button" onclick="changeFontSize(1)">
@@ -320,17 +321,14 @@
                 A- Decrease Text
             </button>
 
-            <button type="button" onclick="toggleTextOnly()"
-                    id="textOnlyButton">
+            <button type="button" onclick="toggleTextOnly()" id="textOnlyButton">
                 Text Only: OFF
             </button>
 
             <button type="button" onclick="resetAccessibility()">
                 ↻ Reset Settings
             </button>
-
         </div>
-
     </div>
 
     <script>
@@ -415,13 +413,6 @@
             document.getElementById('textOnlyButton').textContent = 'Text Only: OFF';
         }
 
-        function handleFormSubmit(event) {
-            event.preventDefault();
-            const userName = document.getElementById('name').value;
-            alert('Thank you, ' + userName + '! Your message has been sent to Berry Bloom Cafe.');
-            event.target.reset();
-        }
-
         function executeSearch() {
             const searchEl = document.getElementById('searchInput');
             if (!searchEl) return;
@@ -433,7 +424,7 @@
             }
 
             if (query.includes('menu') || query.includes('latte') || query.includes('coffee') || query.includes('pastry')) {
-                window.location.href = 'products.html';
+                window.location.href = 'menu.html';
             } else if (query.includes('promo') || query.includes('discount')) {
                 window.location.href = 'promotion.html';
             } else if (query.includes('gallery') || query.includes('photo')) {
