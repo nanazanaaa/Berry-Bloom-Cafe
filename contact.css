@@ -11,6 +11,7 @@
     --header-bg: #3E2723;
     --header-pink: #F4C9D6;
 
+    --font-serif: 'Playfair Display', Georgia, serif;
     --font-sans: 'Plus Jakarta Sans', sans-serif;
     --font-script: 'Caveat', cursive;
 }
@@ -253,11 +254,10 @@ a {
 
 .contact-grid {
     display: grid;
-    grid-template-columns: auto auto;
-    justify-content: center;
-    gap: 65px;
+    grid-template-columns: 1fr minmax(280px, 420px);
+    gap: 60px;
     align-items: center;
-    max-width: 1020px;
+    max-width: 980px;
     margin: 0 auto;
 }
 
@@ -306,10 +306,10 @@ a {
 
 .map-box {
     position: relative;
-    width: 100%;
-    max-width: 440px;
+    width: 420px;
+    max-width: 100%;
     aspect-ratio: 1 / 1;
-    margin: 0;
+    margin: 0 auto;
     border-radius: 16px;
     overflow: hidden;
     border: 1px solid #DFD3C3;
