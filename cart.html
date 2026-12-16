@@ -245,7 +245,14 @@
   </div>
 
   <script>
-    const getCart = () => JSON.parse(localStorage.getItem('hearthCart')) || [];
+    const getCart = () => {
+      try {
+        return JSON.parse(localStorage.getItem('hearthCart')) || [];
+      } catch (e) {
+        return [];
+      }
+    };
+
     const saveCart = (cart) => {
       localStorage.setItem('hearthCart', JSON.stringify(cart));
       renderCheckoutCart();
@@ -304,7 +311,7 @@
 
     function setBackToMenuLinks() {
       const referrer = document.referrer;
-      const menuPages = ['coffee.html', 'pastries.html', 'brunch.html', 'seasonal.html'];
+      const menuPages = ['menu.html', 'coffee.html', 'pastries.html', 'brunch.html', 'seasonal.html'];
 
       if (referrer) {
         const matchedPage = menuPages.find(page => referrer.includes(page));
@@ -516,7 +523,6 @@
       }
     }
 
-  
     let currentFontSize = 16;
 
     function toggleAccessibility() {
@@ -554,13 +560,13 @@
       if (!q) return alert('Please type a keyword (e.g., latte, menu, promo, gallery, contact).');
 
       const routes = [
-        { keys: ['menu', 'latte', 'mocha', 'coffee', 'pastry', 'product'], url: 'coffee.html' },
+        { keys: ['menu', 'latte', 'mocha', 'coffee', 'pastry', 'product'], url: 'menu.html' },
         { keys: ['promo', 'discount', 'voucher', 'deal'], url: 'promotion.html' },
         { keys: ['gallery', 'photo', 'video'], url: 'gallery.html' },
         { keys: ['contact', 'book', 'table', 'location'], url: 'contact.html' },
         { keys: ['about', 'team', 'history'], url: 'about.html' },
         { keys: ['map', 'sitemap'], url: 'sitemap.html' },
-        { keys: ['home'], url: 'home.html' }
+        { keys: ['home'], url: 'index.html' }
       ];
       const match = routes.find(r => r.keys.some(k => q.includes(k)));
       if (!match) alert(`No exact match for "${q}". Redirecting to Site Map...`);
