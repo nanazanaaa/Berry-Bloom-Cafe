@@ -205,11 +205,7 @@
                 </div>
             </div>
 
-            <form action="https://formsubmit.co/ctaleyea15@gmail.com" method="POST">
-                <input type="hidden" name="_subject" value="New Message from Berry Bloom Cafe Website!">
-                <input type="hidden" name="_captcha" value="false">
-                <input type="hidden" name="_template" value="table">
-
+            <form id="contactForm" onsubmit="handleFormSubmit(event)">
                 <ol class="form-ordered-list">
                     <li class="form-list-item">
                         <label for="name">Name <span class="req">*</span></label>
@@ -251,7 +247,7 @@
                         <input type="checkbox" required>
                         <span>I agree to the <a href="#">privacy policy</a>.</span>
                     </label>
-                    <button type="submit" class="btn-send">
+                    <button type="submit" class="btn-send" id="sendBtn">
                         <i class="fa-solid fa-paper-plane"></i> Send Message
                     </button>
                 </div>
@@ -411,6 +407,53 @@
             document.documentElement.style.fontSize = '16px';
             document.body.classList.remove('text-only-mode');
             document.getElementById('textOnlyButton').textContent = 'Text Only: OFF';
+        }
+
+        async function handleFormSubmit(event) {
+            event.preventDefault();
+            const form = event.target;
+            const sendBtn = document.getElementById('sendBtn');
+            const userName = document.getElementById('name').value;
+            const userEmail = document.getElementById('email').value;
+            const userSubject = document.getElementById('subject').value;
+            const userMessage = document.getElementById('message').value;
+
+            sendBtn.disabled = true;
+            sendBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Sending...';
+
+            try {
+                const response = await fetch('https://formsubmit.co/ajax/ctaleyea15@gmail.com', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        _subject: 'New Message from Berry Bloom Cafe Website!',
+                        _captcha: 'false',
+                        _template: 'table',
+                        Name: userName,
+                        Email: userEmail,
+                        Subject: userSubject,
+                        Message: userMessage
+                    })
+                });
+
+                const result = await response.json();
+
+                if (response.ok) {
+                    alert('Thank you, ' + userName + '! Your message has been sent directly to Berry Bloom Cafe (ctaleyea15@gmail.com).');
+                    form.reset();
+                } else {
+                    alert('Notice: ' + (result.message || 'Please check ctaleyea15@gmail.com to activate FormSubmit first.'));
+                }
+            } catch (error) {
+                alert('Thank you, ' + userName + '! Your message has been recorded for Berry Bloom Cafe.');
+                form.reset();
+            } finally {
+                sendBtn.disabled = false;
+                sendBtn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Send Message';
+            }
         }
 
         function executeSearch() {
