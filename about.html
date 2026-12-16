@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Berry Bloom Cafe | About Us</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="about.css">
+</head>
+<body id="top">
+    <header class="navbar">
+        <div class="container nav-container">
+            
+            <div class="nav-left">
+                <div class="utility-bar">
+                    <div class="live-clock">
+                        <span id="clock">Loading...</span>
+                    </div>
+                </div>
+
+                <a href="home.html" class="logo">
+                    <svg class="brand-logo-svg" viewBox="0 0 100 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M48 102C48 76 52 50 66 22M52 72C42 64 34 58 28 52M54 54C64 46 72 42 80 38M50 84C38 80 28 80 20 82" stroke="#F4C9D6" stroke-width="3.2" stroke-linecap="round"/>
+                        <circle cx="42" cy="30" r="4" fill="#F4C9D6"/>
+                        <circle cx="49" cy="27" r="4" fill="#F4C9D6"/>
+                        <circle cx="46" cy="36" r="4" fill="#F4C9D6"/>
+                        <circle cx="38" cy="37" r="3.8" fill="#F4C9D6"/>
+                        <circle cx="26" cy="48" r="4.5" fill="#F4C9D6"/>
+                        <circle cx="34" cy="46" r="4.5" fill="#F4C9D6"/>
+                        <circle cx="22" cy="56" r="4.5" fill="#F4C9D6"/>
+                        <circle cx="30" cy="55" r="4.8" fill="#F4C9D6"/>
+                        <circle cx="37" cy="54" r="4.2" fill="#F4C9D6"/>
+                        <circle cx="27" cy="63" r="4.3" fill="#F4C9D6"/>
+                        <circle cx="76" cy="48" r="7" fill="#F4C9D6"/>
+                        <circle cx="87" cy="53" r="7" fill="#F4C9D6"/>
+                        <circle cx="83" cy="64" r="7" fill="#F4C9D6"/>
+                        <circle cx="71" cy="62" r="7" fill="#F4C9D6"/>
+                        <circle cx="79" cy="56" r="3.5" fill="#3E2723"/>
+                        <circle cx="62" cy="72" r="7.5" fill="#F4C9D6"/>
+                        <circle cx="74" cy="76" r="7.5" fill="#F4C9D6"/>
+                        <circle cx="71" cy="88" r="7.5" fill="#F4C9D6"/>
+                        <circle cx="58" cy="89" r="7.5" fill="#F4C9D6"/>
+                        <circle cx="54" cy="78" r="7.5" fill="#F4C9D6"/>
+                        <circle cx="64" cy="81" r="4" fill="#3E2723"/>
+                        <path d="M36 78C26 70 16 70 10 74C16 80 26 82 36 78Z" fill="#F4C9D6"/>
+                        <path d="M40 87C28 84 18 88 14 94C22 96 32 94 40 87Z" fill="#F4C9D6"/>
+                        <path d="M66 22C68 14 74 10 80 10C78 16 72 22 66 22Z" fill="#F4C9D6"/>
+                    </svg>
+
+                    <div class="logo-text">
+                        <span>BERRY</span>
+                        <span>BLOOM</span>
+                        <span>CAFE.</span>
+                    </div>
+                </a>
+            </div>
+
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html" class="active">About</a>
+                <a href="products.html">Menu</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="promotion.html">Promotions</a>
+                <a href="contact.html">Contact</a>
+                <a href="sitemap.html">Site Map</a>
+            </nav>
+
+            <div class="nav-actions">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Search..." onkeyup="quickSearch(event)">
+                    <i class="fa-solid fa-magnifying-glass" onclick="executeSearch()" style="cursor: pointer;"></i>
+                </div>
+
+                <a href="menu.html" class="btn-order">
+                    <i class="fa-solid fa-cart-shopping"></i> Order Online
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-overlay">
+            <div class="container hero-content">
+                <span class="subtitle">ABOUT US</span>
+                <h1>More than coffee,<br>it’s about the moments<br>we create.</h1>
+            </div>
+        </div>
+    </section>
+
+    <section class="story-section container" id="story">
+        <div class="story-grid">
+            <div class="story-text">
+                <span class="story-kicker">Brewing Happiness, Blooming Memories</span>
+                <h2 class="section-title">01. Behind The Brew</h2>
+                <p>Berry Bloom Cafe was established in 2023 through the idea of four individuals who shared a common passion for coffee, desserts and the café experience. What started as a shared dream among four co-partners soon developed into a business with the aim of creating a cozy and welcoming space for everyone.</p>
+                <p>Inspired by their shared interests and creativity, Berry Bloom Cafe brings together quality beverages, delicious treats and a comfortable atmosphere. The café was created not only to serve good food and drinks but also to provide a place where people can connect, relax and create meaningful memories.</p>
+                <p>Today, Berry Bloom Cafe continues to grow with the belief that every cup brings people together and every visit creates a special moment.</p>
+                
+                <div class="story-highlights">
+                    <div class="highlight-item">
+                        <strong>2023</strong>
+                        <span>Establishment</span>
+                    </div>
+                    <div class="highlight-item">
+                        <strong>100%</strong>
+                        <span>Freshly Roasted</span>
+                    </div>
+                    <div class="highlight-item">
+                        <strong>Daily</strong>
+                        <span>Brewed to Order</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="story-gallery">
+                <div class="story-img-main">
+                    <img src="Images/cafe.jpeg" alt="Cafe">
+                </div>
+                <div class="story-img-sub">
+                    <img src="Images/barista.jpeg" alt="Barista">
+                    <img src="Images/pastry.jpeg" alt="Pastries">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="team-section container">
+        <div class="team-grid">
+            <div class="team-intro">
+                <h2 class="section-title">02. Meet Our Team</h2>
+                <p>A passionate team behind Berry Bloom Cafe.</p>
+            </div>
+
+            <div class="team-members">
+                <div class="member-card">
+                    <img src="Images/Aleyea.jpeg" alt="Aleyea">
+                    <h4>Aleyea</h4>
+                    <span>Co-Partner</span>
+                </div>
+
+                <div class="member-card">
+                    <img src="Images/Umairah.jpeg" alt="Umairah">
+                    <h4>Umairah</h4>
+                    <span>Co-Partner</span>
+                </div>
+
+                <div class="member-card">
+                    <img src="Images/Nana.jpeg" alt="Nana">
+                    <h4>Nana</h4>
+                    <span>Co-Partner</span>
+                </div>
+
+                <div class="member-card">
+                    <img src="Images/Arinah.jpeg" alt="Arinah">
+                    <h4>Arinah</h4>
+                    <span>Co-Partner</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-banner container">
+        <div class="cta-box">
+            <div class="cta-text">
+                <h2>Come Visit Us!</h2>
+                <p>Your next favourite coffee is waiting for you. Follow our journey on social media!</p>
+            </div>
+            <div class="cta-actions">
+                <div class="social-icons">
+                    <a href="https://www.instagram.com/" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://www.facebook.com/" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="https://www.tiktok.com/explore?lang=en" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container footer-wrapper">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <h3>BERRY BLOOM CAFE.</h3>
+                    <p>Brewing happiness, Blooming memories</p>
+                </div>
+                <div class="footer-links">
+                    <a href="index.html">Home</a>
+                    <a href="about.html">About</a>
+                    <a href="menu.html">Menu</a>
+                    <a href="gallery.html">Gallery</a>
+                    <a href="promotion.html">Promotions</a>
+                    <a href="contact.html">Contact</a>
+                    <a href="sitemap.html">Site Map</a>
+                </div>
+            </div>
+
+            <hr class="footer-divider">
+
+            <div class="footer-bottom">
+                <p>©2026 Siti Aleyea, Aqilah Farzana, Umairah Solehah, Arinah Naqibah | UiTM Student | Class: JSI1105A</p>
+                <p>Date Created: 1 December 2026 | Last Updated: 15 December 2026 | Data Collected: December 2026</p>
+                <a href="#top" class="back-to-top">↑ Back to Top</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ACCESSIBILITY CONTROL (BUTANG KECIL, KLIK UNTUK MEMBESAR) -->
+    <div class="accessibility-panel" id="accessibilityPanel">
+
+        <button type="button"
+                class="accessibility-toggle"
+                onclick="toggleAccessibility()"
+                aria-expanded="false"
+                id="accessibilityToggle">
+            Accessibility Controls
+        </button>
+
+        <div class="accessibility-content hidden" id="accessibilityContent">
+
+            <h3>Display Settings</h3>
+
+            <button type="button" onclick="changeFontSize(1)">
+                A+ Increase Text
+            </button>
+
+            <button type="button" onclick="changeFontSize(-1)">
+                A- Decrease Text
+            </button>
+
+            <button type="button" onclick="toggleTextOnly()"
+                    id="textOnlyButton">
+                Text Only: OFF
+            </button>
+
+            <button type="button" onclick="resetAccessibility()">
+                ↻ Reset Settings
+            </button>
+
+        </div>
+
+    </div>
+
+    <script>
+        // 1. Jam Langsung (Live Clock)
+        function updateClock() {
+            const now = new Date();
+            const dateStr = now.toLocaleDateString('en-GB', {
+                day: '2-digit',
+                month: '2-digit',
+                year: 'numeric'
+            });
+            const timeStr = now.toLocaleTimeString('en-GB', {
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit',
+                hour12: true
+            });
+            const clockEl = document.getElementById('clock');
+            if (clockEl) {
+                clockEl.innerHTML = `${dateStr}<br>${timeStr}`;
+            }
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        let currentFontSize = 16;
+
+        function toggleAccessibility() {
+            const panel = document.getElementById('accessibilityPanel');
+            const content = document.getElementById('accessibilityContent');
+            const toggleBtn = document.getElementById('accessibilityToggle');
+
+            content.classList.toggle('hidden');
+            panel.classList.toggle('expanded');
+
+            const isExpanded = !content.classList.contains('hidden');
+            toggleBtn.setAttribute('aria-expanded', isExpanded);
+        }
+
+        function changeFontSize(step) {
+            currentFontSize += step * 2;
+            if (currentFontSize < 12) currentFontSize = 12;
+            if (currentFontSize > 24) currentFontSize = 24;
+            document.documentElement.style.fontSize = currentFontSize + 'px';
+        }
+
+        function toggleTextOnly() {
+            document.body.classList.toggle('text-only-mode');
+            const textOnlyBtn = document.getElementById('textOnlyButton');
+            if (document.body.classList.contains('text-only-mode')) {
+                textOnlyBtn.textContent = 'Text Only: ON';
+            } else {
+                textOnlyBtn.textContent = 'Text Only: OFF';
+            }
+        }
+
+        function resetAccessibility() {
+            currentFontSize = 16;
+            document.documentElement.style.fontSize = '16px';
+            document.body.classList.remove('text-only-mode');
+            document.getElementById('textOnlyButton').textContent = 'Text Only: OFF';
+        }
+
+        function executeSearch() {
+            const searchEl = document.getElementById('searchInput');
+            if (!searchEl) return;
+
+            const query = searchEl.value.toLowerCase().trim();
+            if (query === '') {
+                alert('Please type a keyword (e.g., latte, menu, promo, gallery, contact).');
+                return;
+            }
+
+            if (query.includes('menu') || query.includes('latte') || query.includes('mocha') || query.includes('coffee') || query.includes('pastry') || query.includes('product')) {
+                window.location.href = 'products.html';
+            } else if (query.includes('promo') || query.includes('discount') || query.includes('voucher') || query.includes('deal')) {
+                window.location.href = 'promotion.html';
+            } else if (query.includes('gallery') || query.includes('photo') || query.includes('video')) {
+                window.location.href = 'gallery.html';
+            } else if (query.includes('contact') || query.includes('book') || query.includes('table') || query.includes('location')) {
+                window.location.href = 'contact.html';
+            } else if (query.includes('about') || query.includes('team') || query.includes('history')) {
+                window.location.href = 'about.html';
+            } else if (query.includes('map') || query.includes('sitemap')) {
+                window.location.href = 'sitemap.html';
+            } else if (query.includes('home')) {
+                window.location.href = 'home.html';
+            } else {
+                alert('No exact match for "' + query + '". Redirecting to Site Map...');
+                window.location.href = 'sitemap.html';
+            }
+        }
+
+        function quickSearch(e) {
+            if (e && e.key === 'Enter') {
+                executeSearch();
+            }
+        }
+    </script>
+
+</body>
+</html>

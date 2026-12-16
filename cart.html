@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Berry Bloom Cafe — Checkout & Order</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="cart.css">
+</head>
+<body id="top">
+  <header class="navbar">
+    <div class="nav-container">
+      <div class="nav-left">
+        <div class="utility-bar">
+          <div class="live-clock"><span id="clock">Loading...</span></div>
+        </div>
+
+        <a href="index.html" class="logo">
+          <svg class="brand-logo-svg" viewBox="0 0 100 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M48 102C48 76 52 50 66 22M52 72C42 64 34 58 28 52M54 54C64 46 72 42 80 38M50 84C38 80 28 80 20 82" stroke="#F4C9D6" stroke-width="3.2" stroke-linecap="round"/>
+            <circle cx="42" cy="30" r="4" fill="#F4C9D6"/><circle cx="49" cy="27" r="4" fill="#F4C9D6"/><circle cx="46" cy="36" r="4" fill="#F4C9D6"/><circle cx="38" cy="37" r="3.8" fill="#F4C9D6"/>
+            <circle cx="26" cy="48" r="4.5" fill="#F4C9D6"/><circle cx="34" cy="46" r="4.5" fill="#F4C9D6"/><circle cx="22" cy="56" r="4.5" fill="#F4C9D6"/><circle cx="30" cy="55" r="4.8" fill="#F4C9D6"/><circle cx="37" cy="54" r="4.2" fill="#F4C9D6"/><circle cx="27" cy="63" r="4.3" fill="#F4C9D6"/>
+            <circle cx="76" cy="48" r="7" fill="#F4C9D6"/><circle cx="87" cy="53" r="7" fill="#F4C9D6"/><circle cx="83" cy="64" r="7" fill="#F4C9D6"/><circle cx="71" cy="62" r="7" fill="#F4C9D6"/><circle cx="79" cy="56" r="3.5" fill="#3E2723"/>
+            <circle cx="62" cy="72" r="7.5" fill="#F4C9D6"/><circle cx="74" cy="76" r="7.5" fill="#F4C9D6"/><circle cx="71" cy="88" r="7.5" fill="#F4C9D6"/><circle cx="58" cy="89" r="7.5" fill="#F4C9D6"/><circle cx="54" cy="78" r="7.5" fill="#F4C9D6"/><circle cx="64" cy="81" r="4" fill="#3E2723"/>
+            <path d="M36 78C26 70 16 70 10 74C16 80 26 82 36 78Z" fill="#F4C9D6"/><path d="M40 87C28 84 18 88 14 94C22 96 32 94 40 87Z" fill="#F4C9D6"/><path d="M66 22C68 14 74 10 80 10C78 16 72 22 66 22Z" fill="#F4C9D6"/>
+          </svg>
+          <div class="logo-text"><span>BERRY</span><span>BLOOM</span><span>CAFE.</span></div>
+        </a>
+      </div>
+
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="menu.html">Menu</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="promotion.html">Promotions</a>
+        <a href="contact.html">Contact</a>
+        <a href="sitemap.html">Site Map</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="search-box">
+          <input type="text" id="siteSearch" placeholder="Search..." onkeyup="if(event.key==='Enter') runSearch()">
+          <i class="fa-solid fa-magnifying-glass" onclick="runSearch()" style="cursor: pointer;"></i>
+        </div>
+
+        <a href="menu.html" class="btn-order" id="navBackToMenuBtn">
+          <i class="fa-solid fa-utensils"></i> Back to Menu (<span id="floatingCartCount">0</span>)
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div class="gallery-header">
+    <span class="badge">Complete Your Order</span>
+    <h2>Checkout</h2>
+    <h4>Review your selected treats, apply your promo code, and complete your details below.</h4>
+  </div>
+
+  <div class="checkout-wrapper">
+
+    <div class="row" id="checkoutSection">
+      <div class="col-75">
+        <div class="checkout-card">
+          <form id="checkoutForm" onsubmit="submitOrder(event)">
+            <div class="row">
+          
+              <div class="col-50">
+                <h3><i class="fa-solid fa-address-card"></i> Customer Details</h3>
+
+                <label for="fname"><i class="fa-solid fa-user"></i> Full Name</label>
+                <input type="text" id="fname" name="firstname" placeholder="Nur Aisyah binti Ahmad" required>
+
+                <label for="email"><i class="fa-solid fa-envelope"></i> Email</label>
+                <input type="email" id="email" name="email" placeholder="aisyah@example.com" required>
+
+                <label for="phone"><i class="fa-solid fa-phone"></i> Phone Number</label>
+                <input type="tel" id="phone" name="phone" placeholder="012-345 6789" required>
+
+                <label for="orderType"><i class="fa-solid fa-bag-shopping"></i> Order Option</label>
+                <select id="orderType" name="orderType" onchange="toggleAddressFields()">
+                  <option value="Delivery">Home / Office Delivery</option>
+                  <option value="Self-Pickup">Self-Pickup at Cafe</option>
+                </select>
+
+                <div id="addressFields">
+                  <label for="adr"><i class="fa-solid fa-location-dot"></i> Delivery Address</label>
+                  <input type="text" id="adr" name="address" placeholder="No. 12, Jalan Melati 3, Seksyen 7">
+
+                  <div class="row">
+                    <div class="col-50">
+                      <label for="city">City</label>
+                      <input type="text" id="city" name="city" placeholder="Shah Alam">
+                    </div>
+                    <div class="col-50">
+                      <label for="zip">Postcode</label>
+                      <input type="text" id="zip" name="zip" placeholder="40000">
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-50">
+                <h3><i class="fa-solid fa-credit-card"></i> Payment Details</h3>
+
+                <label>Accepted Cards</label>
+                <div class="icon-container">
+                  <i class="fa-brands fa-cc-visa" style="color: #1a1f71;"></i>
+                  <i class="fa-brands fa-cc-mastercard" style="color: #eb001b;"></i>
+                  <i class="fa-brands fa-cc-amex" style="color: #2e77bc;"></i>
+                  <i class="fa-solid fa-building-columns" style="color: #655337;" title="FPX Online Banking"></i>
+                </div>
+
+                <label for="cname">Name on Card</label>
+                <input type="text" id="cname" name="cardname" placeholder="NUR AISYAH AHMAD" required>
+
+                <label for="ccnum">Credit / Debit Card Number</label>
+                <input type="text" id="ccnum" name="cardnumber" placeholder="1111-2222-3333-4444" maxlength="19" required>
+
+                <div class="row">
+                  <div class="col-50">
+                    <label for="expmonth">Exp Month</label>
+                    <input type="text" id="expmonth" name="expmonth" placeholder="09" maxlength="2" required>
+                  </div>
+                  <div class="col-50">
+                    <label for="expyear">Exp Year</label>
+                    <input type="text" id="expyear" name="expyear" placeholder="2028" maxlength="4" required>
+                  </div>
+                </div>
+
+                <label for="cvv">CVV</label>
+                <input type="text" id="cvv" name="cvv" placeholder="352" maxlength="4" required>
+              </div>
+            </div>
+
+            <label class="checkbox-label">
+              <input type="checkbox" checked="checked" name="sameadr"> Save receipt & send order updates to my email
+            </label>
+
+            <button type="submit" class="btn-checkout-submit">
+              <i class="fa-solid fa-lock"></i> Confirm & Place Order
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div class="col-25">
+        <div class="checkout-card cart-summary-card">
+          <h4>
+            Your Order
+            <span class="price"><i class="fa-solid fa-cart-shopping"></i> <b id="summaryCount">0</b></span>
+          </h4>
+          <hr class="card-divider">
+
+          <div id="checkoutItemsList"></div>
+
+          <hr class="card-divider">
+
+          <div class="promo-section">
+            <label for="promoInput"><i class="fa-solid fa-ticket"></i> Promotional Code</label>
+            <div class="promo-input-group">
+              <input type="text" id="promoInput" placeholder="e.g. HEARTH15" onkeyup="if(event.key==='Enter'){ event.preventDefault(); applyPromoCode(); }">
+              <button type="button" class="btn-apply-promo" onclick="applyPromoCode()">Apply</button>
+            </div>
+            <div id="promoFeedback" class="promo-feedback"></div>
+            <a href="promotion.html" class="view-promos-link">View available promo codes →</a>
+          </div>
+
+          <hr class="card-divider">
+          <div class="summary-row">
+            <span>Subtotal</span>
+            <span id="summarySubtotal">RM 0.00</span>
+          </div>
+          <div class="summary-row discount-row hidden" id="discountRow">
+            <span id="discountLabel">Promo Discount</span>
+            <span id="summaryDiscount">- RM 0.00</span>
+          </div>
+          <div class="summary-row">
+            <span>Service / Packaging</span>
+            <span id="summaryFee">RM 0.00</span>
+          </div>
+          <hr class="card-divider">
+          <div class="summary-total">
+            <span>Total</span>
+            <span id="summaryTotal">RM 0.00</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="order-success-box hidden" id="orderSuccessSection">
+      <div class="success-icon">
+        <i class="fa-solid fa-circle-check"></i>
+      </div>
+      <span class="badge">Order Confirmed</span>
+      <h2>Thank You for Your Order!</h2>
+      <p class="success-subtitle">We have received your order and our baristas & bakers are preparing it fresh for you.</p>
+
+      <div class="order-number-banner">
+        <span>Your Order Number</span>
+        <strong id="generatedOrderNumber">#BBC-00000</strong>
+      </div>
+
+      <div class="receipt-details" id="receiptSummaryBox"></div>
+
+      <div class="success-actions">
+        <a href="menu.html" class="btn-continue-menu dynamic-menu-link">Order More Items</a>
+        <a href="index.html" class="btn-back-home">Back to Home</a>
+      </div>
+    </div>
+
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-wrapper">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <h3>BERRY BLOOM CAFE.</h3>
+          <p>Brewing Happiness, Blooming memories</p>
+        </div>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="menu.html">Menu</a>
+          <a href="gallery.html">Gallery</a>
+          <a href="promotion.html">Promotions</a>
+          <a href="contact.html">Contact</a>
+          <a href="sitemap.html">Site Map</a>
+        </div>
+      </div>
+      <hr class="footer-divider">
+      <div class="footer-bottom">
+        <p>©2026 Siti Aleyea, Aqilah Farzana, Umairah Solehah, Arinah Naqibah | UiTM Student | Class: JSI1105A</p>
+        <p>Date Created: 1 December 2026 | Last Updated: 15 December 2026 | Data Collected: December 2026</p>
+        <a href="#top" class="back-to-top">↑ Back to Top</a>
+      </div>
+    </div>
+  </footer>
+
+
+  <div class="accessibility-panel" id="accessibilityPanel">
+    <button type="button" class="accessibility-toggle" onclick="toggleAccessibility()" aria-expanded="false" id="accessibilityToggle">Accessibility Controls</button>
+    <div class="accessibility-content hidden" id="accessibilityContent">
+      <h3>Display Settings</h3>
+      <button type="button" onclick="changeFontSize(1)">A+ Increase Text</button>
+      <button type="button" onclick="changeFontSize(-1)">A- Decrease Text</button>
+      <button type="button" onclick="toggleTextOnly()" id="textOnlyButton">Text Only: OFF</button>
+      <button type="button" onclick="resetAccessibility()">↻ Reset Settings</button>
+    </div>
+  </div>
+
+  <script>
+    const getCart = () => JSON.parse(localStorage.getItem('hearthCart')) || [];
+    const saveCart = (cart) => {
+      localStorage.setItem('hearthCart', JSON.stringify(cart));
+      renderCheckoutCart();
+    };
+
+    let lastMenuPage = 'coffee.html';
+    let appliedPromoCode = null;
+
+    const PROMO_RULES = {
+      'BERRYB1G1': {
+        label: 'Buy 1 Free 1 Drink (BERRYB1G1)',
+        validate: (cart, subtotal) => {
+          const totalItems = cart.reduce((sum, i) => sum + i.qty, 0);
+          if (totalItems < 2) return { valid: false, msg: 'Requires at least 2 items in your bag.' };
+          const lowestPrice = Math.min(...cart.map(i => i.price));
+          return { valid: true, discount: lowestPrice, msg: `Applied! 1 item free (-RM ${lowestPrice.toFixed(2)}).` };
+        }
+      },
+      'FREEKNOT': {
+        label: 'Free Butter Croissant (FREEKNOT)',
+        validate: (cart, subtotal) => {
+          if (subtotal < 25) return { valid: false, msg: 'Minimum spend of RM 25.00 required.' };
+          return { valid: true, discount: 0, perk: 'Free Butter Croissant Included', msg: 'Applied! Free Butter Croissant added to your order.' };
+        }
+      },
+      'BRUNCH8': {
+        label: 'RM 8.00 Instant Off (BRUNCH8)',
+        validate: (cart, subtotal) => {
+          if (subtotal < 45) return { valid: false, msg: 'Minimum spend of RM 45.00 required.' };
+          return { valid: true, discount: 8.00, msg: 'Applied! RM 8.00 off your brunch order.' };
+        }
+      },
+      'UITMBLOOM': {
+        label: '10% Off + Free Upsize (UITMBLOOM)',
+        validate: (cart, subtotal) => {
+          const disc = subtotal * 0.10;
+          return { valid: true, discount: disc, perk: 'Free Drink Upsize', msg: 'Applied! 10% student discount + Free Upsize.' };
+        }
+      },
+      'HEARTH15': {
+        label: '15% Off First Order (HEARTH15)',
+        validate: (cart, subtotal) => {
+          const disc = subtotal * 0.15;
+          return { valid: true, discount: disc, msg: 'Applied! 15% welcome discount.' };
+        }
+      },
+      'FEAST30': {
+        label: '30% Off Group Feast (FEAST30)',
+        validate: (cart, subtotal) => {
+          if (subtotal < 100) return { valid: false, msg: 'Minimum spend of RM 100.00 required.' };
+          const disc = subtotal * 0.30;
+          return { valid: true, discount: disc, msg: 'Applied! 30% group feast discount.' };
+        }
+      }
+    };
+
+    function setBackToMenuLinks() {
+      const referrer = document.referrer;
+      const menuPages = ['coffee.html', 'pastries.html', 'brunch.html', 'seasonal.html'];
+
+      if (referrer) {
+        const matchedPage = menuPages.find(page => referrer.includes(page));
+        if (matchedPage) {
+          lastMenuPage = matchedPage;
+        }
+      }
+
+      const navBtn = document.getElementById('navBackToMenuBtn');
+      if (navBtn) navBtn.href = lastMenuPage;
+
+      document.querySelectorAll('.dynamic-menu-link').forEach(link => {
+        link.href = lastMenuPage;
+      });
+    }
+
+    function applyPromoCode(isAuto = false) {
+      const inputEl = document.getElementById('promoInput');
+      const feedbackEl = document.getElementById('promoFeedback');
+      const code = inputEl.value.trim().toUpperCase();
+      const cart = getCart();
+
+      if (!code) {
+        if (!isAuto) {
+          feedbackEl.textContent = 'Please enter a promotional code.';
+          feedbackEl.className = 'promo-feedback error';
+        }
+        return;
+      }
+
+      if (cart.length === 0) {
+        if (!isAuto) {
+          feedbackEl.textContent = 'Add items to your cart before applying a code.';
+          feedbackEl.className = 'promo-feedback error';
+        }
+        return;
+      }
+
+      const rule = PROMO_RULES[code];
+      if (!rule) {
+        appliedPromoCode = null;
+        feedbackEl.textContent = `Invalid promo code "${code}".`;
+        feedbackEl.className = 'promo-feedback error';
+        renderCheckoutCart();
+        return;
+      }
+
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const result = rule.validate(cart, subtotal);
+
+      if (!result.valid) {
+        appliedPromoCode = null;
+        feedbackEl.textContent = result.msg;
+        feedbackEl.className = 'promo-feedback error';
+      } else {
+        appliedPromoCode = code;
+        localStorage.setItem('berryCopiedPromo', code);
+        feedbackEl.innerHTML = `<i class="fa-solid fa-circle-check"></i> ${result.msg} <button type="button" class="remove-promo-btn" onclick="removePromoCode()">Remove</button>`;
+        feedbackEl.className = 'promo-feedback success';
+      }
+
+      renderCheckoutCart();
+    }
+
+    function removePromoCode() {
+      appliedPromoCode = null;
+      localStorage.removeItem('berryCopiedPromo');
+      document.getElementById('promoInput').value = '';
+      document.getElementById('promoFeedback').textContent = '';
+      renderCheckoutCart();
+    }
+
+    function toggleAddressFields() {
+      const type = document.getElementById('orderType').value;
+      const addrBox = document.getElementById('addressFields');
+      addrBox.style.display = type === 'Self-Pickup' ? 'none' : 'block';
+      renderCheckoutCart();
+    }
+
+    function renderCheckoutCart() {
+      const cart = getCart();
+      const listEl = document.getElementById('checkoutItemsList');
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+
+      document.getElementById('floatingCartCount').textContent = totalQty;
+      document.getElementById('summaryCount').textContent = totalQty;
+
+      const discountRow = document.getElementById('discountRow');
+
+      if (cart.length === 0) {
+        listEl.innerHTML = `<p class="empty-cart-msg">Your cart is empty. <a href="${lastMenuPage}" class="dynamic-menu-link">Browse Menu</a></p>`;
+        document.getElementById('summarySubtotal').textContent = 'RM 0.00';
+        document.getElementById('summaryFee').textContent = 'RM 0.00';
+        document.getElementById('summaryTotal').textContent = 'RM 0.00';
+        discountRow.classList.add('hidden');
+        return;
+      }
+
+      let subtotal = 0;
+      listEl.innerHTML = cart.map((item, idx) => {
+        const itemTotal = item.price * item.qty;
+        subtotal += itemTotal;
+        return `
+          <div class="checkout-item">
+            <div class="checkout-item-left">
+              <span class="item-title">${item.name}</span>
+              <div class="qty-controls">
+                <button type="button" onclick="changeItemQty(${idx}, -1)">-</button>
+                <span>${item.qty}</span>
+                <button type="button" onclick="changeItemQty(${idx}, 1)">+</button>
+              </div>
+            </div>
+            <span class="price">RM ${itemTotal.toFixed(2)}</span>
+          </div>
+        `;
+      }).join('');
+
+      let discountAmount = 0;
+      if (appliedPromoCode && PROMO_RULES[appliedPromoCode]) {
+        const validation = PROMO_RULES[appliedPromoCode].validate(cart, subtotal);
+        if (validation.valid) {
+          discountAmount = validation.discount;
+          discountRow.classList.remove('hidden');
+          document.getElementById('discountLabel').textContent = PROMO_RULES[appliedPromoCode].label;
+          document.getElementById('summaryDiscount').textContent = validation.perk
+            ? (discountAmount > 0 ? `- RM ${discountAmount.toFixed(2)} + Free Perk` : validation.perk)
+            : `- RM ${discountAmount.toFixed(2)}`;
+        } else {
+          appliedPromoCode = null;
+          discountRow.classList.add('hidden');
+          document.getElementById('promoFeedback').textContent = validation.msg;
+          document.getElementById('promoFeedback').className = 'promo-feedback error';
+        }
+      } else {
+        discountRow.classList.add('hidden');
+      }
+
+      const orderType = document.getElementById('orderType').value;
+      const fee = orderType === 'Delivery' ? 5.00 : 0.00;
+      const grandTotal = Math.max(0, subtotal - discountAmount + fee);
+
+      document.getElementById('summarySubtotal').textContent = `RM ${subtotal.toFixed(2)}`;
+      document.getElementById('summaryFee').textContent = fee === 0 ? 'FREE' : `RM ${fee.toFixed(2)}`;
+      document.getElementById('summaryTotal').textContent = `RM ${grandTotal.toFixed(2)}`;
+    }
+
+    function changeItemQty(idx, delta) {
+      const cart = getCart();
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      saveCart(cart);
+    }
+
+    function submitOrder(event) {
+      event.preventDefault();
+      const cart = getCart();
+      if (cart.length === 0) {
+        alert('Your cart is empty! Please add at least one item from our menu before placing an order.');
+        window.location.href = lastMenuPage;
+        return;
+      }
+
+      const customerName = document.getElementById('fname').value;
+      const customerEmail = document.getElementById('email').value;
+      const orderType = document.getElementById('orderType').value;
+      const totalPaid = document.getElementById('summaryTotal').textContent;
+      const promoUsed = appliedPromoCode ? `${appliedPromoCode} (${PROMO_RULES[appliedPromoCode].label})` : 'None';
+
+      const randomNum = Math.floor(10000 + Math.random() * 90000);
+      const orderNumber = `#BBC-${randomNum}`;
+
+      document.getElementById('generatedOrderNumber').textContent = orderNumber;
+      document.getElementById('receiptSummaryBox').innerHTML = `
+        <p><strong>Customer:</strong> ${customerName}</p>
+        <p><strong>Email:</strong> ${customerEmail}</p>
+        <p><strong>Order Method:</strong> ${orderType}</p>
+        <p><strong>Promo Applied:</strong> ${promoUsed}</p>
+        <p><strong>Total Paid:</strong> ${totalPaid}</p>
+      `;
+
+      localStorage.removeItem('hearthCart');
+      localStorage.removeItem('berryCopiedPromo');
+      document.getElementById('floatingCartCount').textContent = '0';
+
+      document.getElementById('checkoutSection').classList.add('hidden');
+      document.getElementById('orderSuccessSection').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      alert(`Thank you for your order, ${customerName}!\nYour Order Number is ${orderNumber}.`);
+    }
+
+    function checkSavedPromo() {
+      const savedCode = localStorage.getItem('berryCopiedPromo');
+      if (savedCode) {
+        document.getElementById('promoInput').value = savedCode;
+        applyPromoCode(true);
+      }
+    }
+
+  
+    let currentFontSize = 16;
+
+    function toggleAccessibility() {
+      const panel = document.getElementById('accessibilityPanel');
+      const content = document.getElementById('accessibilityContent');
+      content.classList.toggle('hidden');
+      panel.classList.toggle('expanded');
+      document.getElementById('accessibilityToggle').setAttribute('aria-expanded', !content.classList.contains('hidden'));
+    }
+
+    function changeFontSize(step) {
+      currentFontSize = Math.min(24, Math.max(12, currentFontSize + step * 2));
+      document.documentElement.style.fontSize = `${currentFontSize}px`;
+    }
+
+    function toggleTextOnly() {
+      const active = document.body.classList.toggle('text-only-mode');
+      document.getElementById('textOnlyButton').textContent = `Text Only: ${active ? 'ON' : 'OFF'}`;
+    }
+
+    function resetAccessibility() {
+      currentFontSize = 16;
+      document.documentElement.style.fontSize = '16px';
+      document.body.classList.remove('text-only-mode');
+      document.getElementById('textOnlyButton').textContent = 'Text Only: OFF';
+    }
+
+    function updateClock() {
+      const now = new Date();
+      document.getElementById('clock').innerHTML = `${now.toLocaleDateString('en-GB')}<br>${now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true }).toLowerCase()}`;
+    }
+
+    function runSearch() {
+      const q = document.getElementById('siteSearch').value.toLowerCase().trim();
+      if (!q) return alert('Please type a keyword (e.g., latte, menu, promo, gallery, contact).');
+
+      const routes = [
+        { keys: ['menu', 'latte', 'mocha', 'coffee', 'pastry', 'product'], url: 'coffee.html' },
+        { keys: ['promo', 'discount', 'voucher', 'deal'], url: 'promotion.html' },
+        { keys: ['gallery', 'photo', 'video'], url: 'gallery.html' },
+        { keys: ['contact', 'book', 'table', 'location'], url: 'contact.html' },
+        { keys: ['about', 'team', 'history'], url: 'about.html' },
+        { keys: ['map', 'sitemap'], url: 'sitemap.html' },
+        { keys: ['home'], url: 'home.html' }
+      ];
+      const match = routes.find(r => r.keys.some(k => q.includes(k)));
+      if (!match) alert(`No exact match for "${q}". Redirecting to Site Map...`);
+      window.location.href = match ? match.url : 'sitemap.html';
+    }
+
+    setInterval(updateClock, 1000);
+    updateClock();
+    setBackToMenuLinks();
+    renderCheckoutCart();
+    checkSavedPromo();
+  </script>
+
+</body>
+</html>

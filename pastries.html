@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Berry Bloom Cafe — Artisanal Pastries</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="pastries.css">
+</head>
+<body id="top">
+  <header class="navbar">
+    <div class="nav-container">
+      <div class="nav-left">
+        <div class="utility-bar">
+          <div class="live-clock"><span id="clock">Loading...</span></div>
+        </div>
+
+        <a href="index.html" class="logo">
+          <svg class="brand-logo-svg" viewBox="0 0 100 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M48 102C48 76 52 50 66 22M52 72C42 64 34 58 28 52M54 54C64 46 72 42 80 38M50 84C38 80 28 80 20 82" stroke="#F4C9D6" stroke-width="3.2" stroke-linecap="round"/>
+            <circle cx="42" cy="30" r="4" fill="#F4C9D6"/><circle cx="49" cy="27" r="4" fill="#F4C9D6"/><circle cx="46" cy="36" r="4" fill="#F4C9D6"/><circle cx="38" cy="37" r="3.8" fill="#F4C9D6"/>
+            <circle cx="26" cy="48" r="4.5" fill="#F4C9D6"/><circle cx="34" cy="46" r="4.5" fill="#F4C9D6"/><circle cx="22" cy="56" r="4.5" fill="#F4C9D6"/><circle cx="30" cy="55" r="4.8" fill="#F4C9D6"/><circle cx="37" cy="54" r="4.2" fill="#F4C9D6"/><circle cx="27" cy="63" r="4.3" fill="#F4C9D6"/>
+            <circle cx="76" cy="48" r="7" fill="#F4C9D6"/><circle cx="87" cy="53" r="7" fill="#F4C9D6"/><circle cx="83" cy="64" r="7" fill="#F4C9D6"/><circle cx="71" cy="62" r="7" fill="#F4C9D6"/><circle cx="79" cy="56" r="3.5" fill="#3E2723"/>
+            <circle cx="62" cy="72" r="7.5" fill="#F4C9D6"/><circle cx="74" cy="76" r="7.5" fill="#F4C9D6"/><circle cx="71" cy="88" r="7.5" fill="#F4C9D6"/><circle cx="58" cy="89" r="7.5" fill="#F4C9D6"/><circle cx="54" cy="78" r="7.5" fill="#F4C9D6"/><circle cx="64" cy="81" r="4" fill="#3E2723"/>
+            <path d="M36 78C26 70 16 70 10 74C16 80 26 82 36 78Z" fill="#F4C9D6"/><path d="M40 87C28 84 18 88 14 94C22 96 32 94 40 87Z" fill="#F4C9D6"/><path d="M66 22C68 14 74 10 80 10C78 16 72 22 66 22Z" fill="#F4C9D6"/>
+          </svg>
+          <div class="logo-text"><span>BERRY</span><span>BLOOM</span><span>CAFE.</span></div>
+        </a>
+      </div>
+
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="menu.html" class="active">Menu</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="promotion.html">Promotions</a>
+        <a href="contact.html">Contact</a>
+        <a href="sitemap.html">Site Map</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="search-box">
+          <input type="text" id="siteSearch" placeholder="Search..." onkeyup="if(event.key==='Enter') runSearch()">
+          <i class="fa-solid fa-magnifying-glass" onclick="runSearch()" style="cursor: pointer;"></i>
+        </div>
+
+        <button type="button" class="btn-order" onclick="openCartDrawer()">
+          <i class="fa-solid fa-cart-shopping"></i> Order Online (<span id="floatingCartCount">0</span>)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="gallery-header">
+    <span class="badge">Our Menu</span>
+    <h2>Pastries</h2>
+    <h4>36-hour naturally leavened sourdough laminates baked fresh at dawn.</h4>
+
+    <nav class="category-nav">
+      <a href="menu.html" class="cat-btn">Coffee & other</a>
+      <a href="pastries.html" class="cat-btn active">Pastries</a>
+      <a href="brunch.html" class="cat-btn">All-Day Brunch</a>
+      <a href="seasonal.html" class="cat-btn">Seasonal Specials</a>
+    </nav>
+  </div>
+
+  <div class="gallery-wrapper">
+    <h3 class="section-heading">Morning Bake Case</h3>
+
+    <div class="menu-grid">
+      <div class="gallery">
+        <img src="Images/Blueberry pie.jpg" alt="Blueberry Dream Pie">
+        <div class="desc">
+          <div>Blueberry Dream Pie<span>A delightful pie filled with sweet and tangy blueberry flavours, offering a lovely combination of fruity goodness and a buttery crust.</span></div>
+          <div class="card-footer">
+            <div class="price-tag">RM 14.00</div>
+            <button class="add-cart-btn" onclick="addToCart('Blueberry Dream Pie', 14.00, 'Images/Blueberry pie.jpg')">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery">
+        <img src="Images/pastries ii.jpg" alt="Drizzles Ice Cream Puff">
+        <div class="desc">
+          <div>Drizzles Ice-Cream Puff<span>Light and delicate cream puffs filled with ice-cream and finished with a sweet drizzle for an irresistible bite.</span></div>
+          <div class="card-footer">
+            <div class="price-tag">RM 11.00</div>
+            <button class="add-cart-btn" onclick="addToCart('Drizzles Ice-Cream Puff', 11.00, 'Images/pastries ii.jpg')">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery">
+        <img src="Images/pastries iii.jpg" alt="Belgian Waffles Berries">
+        <div class="desc">
+          <div>Belgian Waffles Berries<span>Golden Belgian waffles served with juicy berries, creating a delicious combination of crispy texture and fruity sweetness.</span></div>
+          <div class="card-footer">
+            <div class="price-tag">RM 16.00</div>
+            <button class="add-cart-btn" onclick="addToCart('Belgian Waffles Berries', 16.00, 'Images/pastries iii.jpg')">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery">
+        <img src="Images/pastries.jpg" alt="Berrylicious Cream Danish">
+        <div class="desc">
+          <div>Berrylicious Cream Danish<span>A flaky Danish pastry paired with smooth cream and sweet berries, making every bite a delightful treat.</span></div>
+          <div class="card-footer">
+            <div class="price-tag">RM 12.00</div>
+            <button class="add-cart-btn" onclick="addToCart('Berrylicious Cream Danish', 12.00, 'Images/pastries.jpg')">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery">
+        <img src="Images/pastries iv.jpg" alt="Hazelnut Choco Crumble">
+        <div class="desc">
+          <div>Hazelnut Choco Crumble<span>A rich and indulgent cromboloni filled with chocolate and hazelnut flavours, perfect for those who love a nutty chocolate treat.</span></div>
+          <div class="card-footer">
+            <div class="price-tag">RM 15.00</div>
+            <button class="add-cart-btn" onclick="addToCart('Hazelnut Choco Crumble', 15.00, 'Images/pastries iv.jpg')">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery">
+        <img src="Images/pastries v.jpg" alt="Almond Choco Croissant">
+        <div class="desc">
+          <div>Almond Choco Croissant<span>A buttery, flaky croissant with rich chocolate and almond flavours, bringing together a delightful combination of textures.</span></div>
+          <div class="card-footer">
+            <div class="price-tag">RM 13.00</div>
+            <button class="add-cart-btn" onclick="addToCart('Almond Choco Croissant', 13.00, 'Images/pastries v.jpg')">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery">
+        <img src="Images/pastries vi.jpg" alt="Chocolate Chip Cookies">
+        <div class="desc">
+          <div>Chocolate Chip Cookies<span>Freshly baked cookies filled with delicious chocolate chips, offering a comforting and satisfying sweet treat.</span></div>
+          <div class="card-footer">
+            <div class="price-tag">RM 9.00</div>
+            <button class="add-cart-btn" onclick="addToCart('Chocolate Chip Cookies', 9.00, 'Images/pastries vi.jpg')">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery">
+        <img src="Images/pastries vii.jpg" alt="Molten Chocolate Heaven">
+        <div class="desc">
+          <div>Molten Chocolate Heaven<span>A rich chocolate dessert with a soft, warm centre that melts beautifully with every spoonful. A perfect choice for chocolate lovers.</span></div>
+          <div class="card-footer">
+            <div class="price-tag">RM 16.00</div>
+            <button class="add-cart-btn" onclick="addToCart('Molten Chocolate Heaven', 16.00, 'Images/pastries vii.jpg')">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery">
+        <img src="Images/banana berry.jpg" alt="Berry Bliss Parfait">
+        <div class="desc">
+          <div>Berry Bliss Parfait<span>A delightful layered dessert combining sweet berries and creamy layers, creating a refreshing and satisfying treat.</span></div>
+          <div class="card-footer">
+            <div class="price-tag">RM 14.00</div>
+            <button class="add-cart-btn" onclick="addToCart('Berry Bliss Parfait', 14.00, 'Images/banana berry.jpg')">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <footer class="footer">
+    <div class="container footer-wrapper">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <h3>BERRY BLOOM CAFE.</h3>
+          <p>Brewing Happiness, Blooming memories</p>
+        </div>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="menu.html">Menu</a>
+          <a href="gallery.html">Gallery</a>
+          <a href="promotion.html">Promotions</a>
+          <a href="contact.html">Contact</a>
+          <a href="sitemap.html">Site Map</a>
+        </div>
+      </div>
+      <hr class="footer-divider">
+      <div class="footer-bottom">
+        <p>©2026 Siti Aleyea, Aqilah Farzana, Umairah Solehah, Arinah Naqibah | UiTM Student | Class: JSI1105A</p>
+        <p>Date Created: 1 December 2026 | Last Updated: 15 December 2026 | Data Collected: December 2026</p>
+        <a href="#top" class="back-to-top">↑ Back to Top</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="accessibility-panel" id="accessibilityPanel">
+    <button type="button" class="accessibility-toggle" onclick="toggleAccessibility()" aria-expanded="false" id="accessibilityToggle">Accessibility Controls</button>
+    <div class="accessibility-content hidden" id="accessibilityContent">
+      <h3>Display Settings</h3>
+      <button type="button" onclick="changeFontSize(1)">A+ Increase Text</button>
+      <button type="button" onclick="changeFontSize(-1)">A- Decrease Text</button>
+      <button type="button" onclick="toggleTextOnly()" id="textOnlyButton">Text Only: OFF</button>
+      <button type="button" onclick="resetAccessibility()">↻ Reset Settings</button>
+    </div>
+  </div>
+
+
+  <div class="cart-drawer-overlay" id="cartOverlay" onclick="closeCartDrawer()"></div>
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="drawer-header">
+      <h3>Your Order</h3>
+      <button class="close-drawer-btn" onclick="closeCartDrawer()">×</button>
+    </div>
+    <div class="drawer-body" id="drawerItemsContainer"></div>
+    <div class="drawer-footer">
+      <div id="drawerPromoBadge" style="display: none; font-size: 12px; color: #2e7d32; font-weight: 600; margin-bottom: 8px; background: #e8f5e9; padding: 6px 10px; border-radius: 8px;"></div>
+      <div class="drawer-total-row">
+        <span>Subtotal</span>
+        <span id="drawerSubtotal">RM 0.00</span>
+      </div>
+      <a href="cart.html" class="drawer-checkout-btn" onclick="localStorage.setItem('berryLastMenu', 'pastries.html')">Proceed to Cart Page</a>
+    </div>
+  </aside>
+
+  <script>
+    const getCart = () => JSON.parse(localStorage.getItem('hearthCart')) || [];
+    const saveCart = (cart) => {
+      localStorage.setItem('hearthCart', JSON.stringify(cart));
+      updateFloatingCount();
+    };
+
+    localStorage.setItem('berryLastMenu', 'pastries.html');
+
+    function openCartDrawer() {
+      renderDrawerCart();
+      document.getElementById('cartDrawer').classList.add('open');
+      document.getElementById('cartOverlay').classList.add('open');
+    }
+
+    function closeCartDrawer() {
+      document.getElementById('cartDrawer').classList.remove('open');
+      document.getElementById('cartOverlay').classList.remove('open');
+    }
+
+    function addToCart(name, price, image) {
+      const cart = getCart();
+      const item = cart.find(i => i.name === name);
+      item ? item.qty++ : cart.push({ name, price, image, qty: 1 });
+      saveCart(cart);
+      openCartDrawer();
+    }
+
+    function renderDrawerCart() {
+      const cart = getCart();
+      const container = document.getElementById('drawerItemsContainer');
+      const subtotalEl = document.getElementById('drawerSubtotal');
+      const promoBadgeEl = document.getElementById('drawerPromoBadge');
+      updateFloatingCount();
+
+      if (!cart.length) {
+        container.innerHTML = `<div class="drawer-empty">Your order cart is currently empty.</div>`;
+        subtotalEl.textContent = 'RM 0.00';
+        promoBadgeEl.style.display = 'none';
+        return;
+      }
+
+      let subtotal = 0;
+      container.innerHTML = cart.map((item, idx) => {
+        const total = item.price * item.qty;
+        subtotal += total;
+        return `
+          <div class="drawer-item">
+            <img src="${item.image}" alt="${item.name}">
+            <div class="drawer-item-info">
+              <h4>${item.name}</h4>
+              <p>RM ${item.price.toFixed(2)} × ${item.qty} = <strong>RM ${total.toFixed(2)}</strong></p>
+              <div class="drawer-qty-box">
+                <button class="drawer-qty-btn" onclick="updateDrawerQty(${idx}, -1)">-</button>
+                <span>${item.qty}</span>
+                <button class="drawer-qty-btn" onclick="updateDrawerQty(${idx}, 1)">+</button>
+                <button class="drawer-remove-btn" onclick="removeDrawerItem(${idx})">Remove</button>
+              </div>
+            </div>
+          </div>`;
+      }).join('');
+      subtotalEl.textContent = `RM ${subtotal.toFixed(2)}`;
+
+      const savedPromo = localStorage.getItem('berryCopiedPromo');
+      if (savedPromo) {
+        promoBadgeEl.style.display = 'block';
+        promoBadgeEl.innerHTML = `<i class="fa-solid fa-ticket"></i> Promo <strong>${savedPromo}</strong> ready to apply at checkout!`;
+      } else {
+        promoBadgeEl.style.display = 'none';
+      }
+    }
+
+    function updateDrawerQty(idx, delta) {
+      const cart = getCart();
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      saveCart(cart);
+      renderDrawerCart();
+    }
+
+    function removeDrawerItem(idx) {
+      const cart = getCart();
+      cart.splice(idx, 1);
+      saveCart(cart);
+      renderDrawerCart();
+    }
+
+    function updateFloatingCount() {
+      const total = getCart().reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById('floatingCartCount').textContent = total;
+    }
+
+    let currentFontSize = 16;
+
+    function toggleAccessibility() {
+      const panel = document.getElementById('accessibilityPanel');
+      const content = document.getElementById('accessibilityContent');
+      content.classList.toggle('hidden');
+      panel.classList.toggle('expanded');
+      document.getElementById('accessibilityToggle').setAttribute('aria-expanded', !content.classList.contains('hidden'));
+    }
+
+    function changeFontSize(step) {
+      currentFontSize = Math.min(24, Math.max(12, currentFontSize + step * 2));
+      document.documentElement.style.fontSize = `${currentFontSize}px`;
+    }
+
+    function toggleTextOnly() {
+      const active = document.body.classList.toggle('text-only-mode');
+      document.getElementById('textOnlyButton').textContent = `Text Only: ${active ? 'ON' : 'OFF'}`;
+    }
+
+    function resetAccessibility() {
+      currentFontSize = 16;
+      document.documentElement.style.fontSize = '16px';
+      document.body.classList.remove('text-only-mode');
+      document.getElementById('textOnlyButton').textContent = 'Text Only: OFF';
+    }
+
+    function updateClock() {
+      const now = new Date();
+      document.getElementById('clock').innerHTML = `${now.toLocaleDateString('en-GB')}<br>${now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true }).toLowerCase()}`;
+    }
+    
+    function runSearch() {
+      const q = document.getElementById('siteSearch').value.toLowerCase().trim();
+      if (!q) return alert('Please type a keyword (e.g., latte, menu, promo, gallery, contact).');
+
+      const routes = [
+        { keys: ['menu', 'latte', 'mocha', 'coffee', 'pastry', 'pastries', 'product'], url: 'products.html' },
+        { keys: ['promo', 'discount', 'voucher', 'deal'], url: 'promotion.html' },
+        { keys: ['gallery', 'photo', 'video'], url: 'gallery.html' },
+        { keys: ['contact', 'book', 'table', 'location'], url: 'contact.html' },
+        { keys: ['about', 'team', 'history'], url: 'about.html' },
+        { keys: ['map', 'sitemap'], url: 'sitemap.html' },
+        { keys: ['home'], url: 'home.html' }
+      ];
+      const match = routes.find(r => r.keys.some(k => q.includes(k)));
+      if (!match) alert(`No exact match for "${q}". Redirecting to Site Map...`);
+      window.location.href = match ? match.url : 'sitemap.html';
+    }
+
+    setInterval(updateClock, 1000);
+    updateClock();
+    updateFloatingCount();
+  </script>
+
+</body>
+</html>

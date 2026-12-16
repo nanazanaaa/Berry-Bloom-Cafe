@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Berry Bloom Cafe — All-Day Brunch</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="brunch.css">
+</head>
+<body id="top">
+  <header class="navbar">
+    <div class="nav-container">
+      <div class="nav-left">
+        <div class="utility-bar">
+          <div class="live-clock"><span id="clock">Loading...</span></div>
+        </div>
+
+        <a href="index.html" class="logo">
+          <svg class="brand-logo-svg" viewBox="0 0 100 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M48 102C48 76 52 50 66 22M52 72C42 64 34 58 28 52M54 54C64 46 72 42 80 38M50 84C38 80 28 80 20 82" stroke="#F4C9D6" stroke-width="3.2" stroke-linecap="round"/>
+            <circle cx="42" cy="30" r="4" fill="#F4C9D6"/><circle cx="49" cy="27" r="4" fill="#F4C9D6"/><circle cx="46" cy="36" r="4" fill="#F4C9D6"/><circle cx="38" cy="37" r="3.8" fill="#F4C9D6"/>
+            <circle cx="26" cy="48" r="4.5" fill="#F4C9D6"/><circle cx="34" cy="46" r="4.5" fill="#F4C9D6"/><circle cx="22" cy="56" r="4.5" fill="#F4C9D6"/><circle cx="30" cy="55" r="4.8" fill="#F4C9D6"/><circle cx="37" cy="54" r="4.2" fill="#F4C9D6"/><circle cx="27" cy="63" r="4.3" fill="#F4C9D6"/>
+            <circle cx="76" cy="48" r="7" fill="#F4C9D6"/><circle cx="87" cy="53" r="7" fill="#F4C9D6"/><circle cx="83" cy="64" r="7" fill="#F4C9D6"/><circle cx="71" cy="62" r="7" fill="#F4C9D6"/><circle cx="79" cy="56" r="3.5" fill="#3E2723"/>
+            <circle cx="62" cy="72" r="7.5" fill="#F4C9D6"/><circle cx="74" cy="76" r="7.5" fill="#F4C9D6"/><circle cx="71" cy="88" r="7.5" fill="#F4C9D6"/><circle cx="58" cy="89" r="7.5" fill="#F4C9D6"/><circle cx="54" cy="78" r="7.5" fill="#F4C9D6"/><circle cx="64" cy="81" r="4" fill="#3E2723"/>
+            <path d="M36 78C26 70 16 70 10 74C16 80 26 82 36 78Z" fill="#F4C9D6"/><path d="M40 87C28 84 18 88 14 94C22 96 32 94 40 87Z" fill="#F4C9D6"/><path d="M66 22C68 14 74 10 80 10C78 16 72 22 66 22Z" fill="#F4C9D6"/>
+          </svg>
+          <div class="logo-text"><span>BERRY</span><span>BLOOM</span><span>CAFE.</span></div>
+        </a>
+      </div>
+
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="menu.html" class="active">Menu</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="promotion.html">Promotions</a>
+        <a href="contact.html">Contact</a>
+        <a href="sitemap.html">Site Map</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="search-box">
+          <input type="text" id="siteSearch" placeholder="Search..." onkeyup="if(event.key==='Enter') runSearch()">
+          <i class="fa-solid fa-magnifying-glass" onclick="runSearch()" style="cursor: pointer;"></i>
+        </div>
+
+        <button type="button" class="btn-order" onclick="openCartDrawer()">
+          <i class="fa-solid fa-cart-shopping"></i> Order Online (<span id="floatingCartCount">0</span>)
+        </button>
+      </div>
+    </div>
+  </header>
+
+ 
+  <div class="gallery-header">
+    <span class="badge">Our Menu</span>
+    <h2>All-Day Brunch</h2>
+    <h4>Farmstead plates served on thick-cut sourdough with pasture-raised eggs.</h4>
+
+    <nav class="category-nav">
+      <a href="menu.html" class="cat-btn">Coffee & other</a>
+      <a href="pastries.html" class="cat-btn">Pastries</a>
+      <a href="brunch.html" class="cat-btn active">All-Day Brunch</a>
+      <a href="seasonal.html" class="cat-btn">Seasonal Specials</a>
+    </nav>
+  </div>
+
+
+  <div class="gallery-wrapper">
+    <h3 class="section-heading">Kitchen Plates</h3>
+
+    <div class="menu-grid">
+      <div class="gallery">
+        <img src="Images/english braekfast.jpg" alt="Royal English Breakfast">
+        <div class="desc">
+          <div>Royal English Breakfast<span>Start your day with a classic English breakfast, offering a satisfying selection of traditional breakfast favourites served on one plate.</span></div>
+          <div class="card-footer">
+            <div class="price-tag">RM 26.00</div>
+            <button class="add-cart-btn" onclick="addToCart('Royal English Breakfast', 26.00, 'Images/english braekfast.jpg')">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery">
+        <img src="Images/banger and mash.jpg" alt="British Banger and Mash">
+        <div class="desc">
+          <div>British Banger & Mash<span>A comforting British classic featuring savoury sausages served with creamy mashed potatoes, making it a hearty and satisfying meal.</span></div>
+          <div class="card-footer">
+            <div class="price-tag">RM 24.00</div>
+            <button class="add-cart-btn" onclick="addToCart('British Banger & Mash', 24.00, 'Images/banger and mash.jpg')">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery">
+        <img src="Images/sandwich.jpg" alt="Chicken Salad Sandwich">
+        <div class="desc">
+          <div>Garden Fresh Chicken Sandwich<span>A satisfying sandwich filled with tender chicken and fresh salad ingredients, offering a delicious and refreshing bite.</span></div>
+          <div class="card-footer">
+            <div class="price-tag">RM 18.00</div>
+            <button class="add-cart-btn" onclick="addToCart('Garden Fresh Chicken Sandwich', 18.00, 'Images/sandwich.jpg')">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery">
+        <img src="Images/sandwich i.jpg" alt="Tuna Salad Sandwich">
+        <div class="desc">
+          <div>Ocean Delight Tuna Sandwich<span>A flavourful sandwich filled with savoury tuna and fresh salad, making it a light yet satisfying choice for any time of the day.</span></div>
+          <div class="card-footer">
+            <div class="price-tag">RM 18.00</div>
+            <button class="add-cart-btn" onclick="addToCart('Ocean Delight Tuna Sandwich', 18.00, 'Images/sandwich i.jpg')">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <footer class="footer">
+    <div class="container footer-wrapper">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <h3>BERRY BLOOM CAFE.</h3>
+          <p>Brewing Happiness, Blooming memories</p>
+        </div>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="menu.html">Menu</a>
+          <a href="gallery.html">Gallery</a>
+          <a href="promotion.html">Promotions</a>
+          <a href="contact.html">Contact</a>
+          <a href="sitemap.html">Site Map</a>
+        </div>
+      </div>
+      <hr class="footer-divider">
+      <div class="footer-bottom">
+        <p>©2026 Siti Aleyea, Aqilah Farzana, Umairah Solehah, Arinah Naqibah | UiTM Student | Class: JSI1105A</p>
+        <p>Date Created: 1 December 2026 | Last Updated: 15 December 2026 | Data Collected: December 2026</p>
+        <a href="#top" class="back-to-top">↑ Back to Top</a>
+      </div>
+    </div>
+  </footer>
+
+
+  <div class="accessibility-panel" id="accessibilityPanel">
+    <button type="button" class="accessibility-toggle" onclick="toggleAccessibility()" aria-expanded="false" id="accessibilityToggle">Accessibility Controls</button>
+    <div class="accessibility-content hidden" id="accessibilityContent">
+      <h3>Display Settings</h3>
+      <button type="button" onclick="changeFontSize(1)">A+ Increase Text</button>
+      <button type="button" onclick="changeFontSize(-1)">A- Decrease Text</button>
+      <button type="button" onclick="toggleTextOnly()" id="textOnlyButton">Text Only: OFF</button>
+      <button type="button" onclick="resetAccessibility()">↻ Reset Settings</button>
+    </div>
+  </div>
+
+
+  <div class="cart-drawer-overlay" id="cartOverlay" onclick="closeCartDrawer()"></div>
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="drawer-header">
+      <h3>Your Order</h3>
+      <button class="close-drawer-btn" onclick="closeCartDrawer()">×</button>
+    </div>
+    <div class="drawer-body" id="drawerItemsContainer"></div>
+    <div class="drawer-footer">
+      <div id="drawerPromoBadge" style="display: none; font-size: 12px; color: #2e7d32; font-weight: 600; margin-bottom: 8px; background: #e8f5e9; padding: 6px 10px; border-radius: 8px;"></div>
+      <div class="drawer-total-row">
+        <span>Subtotal</span>
+        <span id="drawerSubtotal">RM 0.00</span>
+      </div>
+      <a href="cart.html" class="drawer-checkout-btn" onclick="localStorage.setItem('berryLastMenu', 'brunch.html')">Proceed to Cart Page</a>
+    </div>
+  </aside>
+
+  <script>
+    const getCart = () => JSON.parse(localStorage.getItem('hearthCart')) || [];
+    const saveCart = (cart) => {
+      localStorage.setItem('hearthCart', JSON.stringify(cart));
+      updateFloatingCount();
+    };
+
+    localStorage.setItem('berryLastMenu', 'brunch.html');
+
+    function openCartDrawer() {
+      renderDrawerCart();
+      document.getElementById('cartDrawer').classList.add('open');
+      document.getElementById('cartOverlay').classList.add('open');
+    }
+
+    function closeCartDrawer() {
+      document.getElementById('cartDrawer').classList.remove('open');
+      document.getElementById('cartOverlay').classList.remove('open');
+    }
+
+    function addToCart(name, price, image) {
+      const cart = getCart();
+      const item = cart.find(i => i.name === name);
+      item ? item.qty++ : cart.push({ name, price, image, qty: 1 });
+      saveCart(cart);
+      openCartDrawer();
+    }
+
+    function renderDrawerCart() {
+      const cart = getCart();
+      const container = document.getElementById('drawerItemsContainer');
+      const subtotalEl = document.getElementById('drawerSubtotal');
+      const promoBadgeEl = document.getElementById('drawerPromoBadge');
+      updateFloatingCount();
+
+      if (!cart.length) {
+        container.innerHTML = `<div class="drawer-empty">Your order cart is currently empty.</div>`;
+        subtotalEl.textContent = 'RM 0.00';
+        promoBadgeEl.style.display = 'none';
+        return;
+      }
+
+      let subtotal = 0;
+      container.innerHTML = cart.map((item, idx) => {
+        const total = item.price * item.qty;
+        subtotal += total;
+        return `
+          <div class="drawer-item">
+            <img src="${item.image}" alt="${item.name}">
+            <div class="drawer-item-info">
+              <h4>${item.name}</h4>
+              <p>RM ${item.price.toFixed(2)} × ${item.qty} = <strong>RM ${total.toFixed(2)}</strong></p>
+              <div class="drawer-qty-box">
+                <button class="drawer-qty-btn" onclick="updateDrawerQty(${idx}, -1)">-</button>
+                <span>${item.qty}</span>
+                <button class="drawer-qty-btn" onclick="updateDrawerQty(${idx}, 1)">+</button>
+                <button class="drawer-remove-btn" onclick="removeDrawerItem(${idx})">Remove</button>
+              </div>
+            </div>
+          </div>`;
+      }).join('');
+      subtotalEl.textContent = `RM ${subtotal.toFixed(2)}`;
+
+      const savedPromo = localStorage.getItem('berryCopiedPromo');
+      if (savedPromo) {
+        promoBadgeEl.style.display = 'block';
+        promoBadgeEl.innerHTML = `<i class="fa-solid fa-ticket"></i> Promo <strong>${savedPromo}</strong> ready to apply at checkout!`;
+      } else {
+        promoBadgeEl.style.display = 'none';
+      }
+    }
+
+    function updateDrawerQty(idx, delta) {
+      const cart = getCart();
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      saveCart(cart);
+      renderDrawerCart();
+    }
+
+    function removeDrawerItem(idx) {
+      const cart = getCart();
+      cart.splice(idx, 1);
+      saveCart(cart);
+      renderDrawerCart();
+    }
+
+    function updateFloatingCount() {
+      const total = getCart().reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById('floatingCartCount').textContent = total;
+    }
+
+    let currentFontSize = 16;
+
+    function toggleAccessibility() {
+      const panel = document.getElementById('accessibilityPanel');
+      const content = document.getElementById('accessibilityContent');
+      content.classList.toggle('hidden');
+      panel.classList.toggle('expanded');
+      document.getElementById('accessibilityToggle').setAttribute('aria-expanded', !content.classList.contains('hidden'));
+    }
+
+    function changeFontSize(step) {
+      currentFontSize = Math.min(24, Math.max(12, currentFontSize + step * 2));
+      document.documentElement.style.fontSize = `${currentFontSize}px`;
+    }
+
+    function toggleTextOnly() {
+      const active = document.body.classList.toggle('text-only-mode');
+      document.getElementById('textOnlyButton').textContent = `Text Only: ${active ? 'ON' : 'OFF'}`;
+    }
+
+    function resetAccessibility() {
+      currentFontSize = 16;
+      document.documentElement.style.fontSize = '16px';
+      document.body.classList.remove('text-only-mode');
+      document.getElementById('textOnlyButton').textContent = 'Text Only: OFF';
+    }
+
+    function updateClock() {
+      const now = new Date();
+      document.getElementById('clock').innerHTML = `${now.toLocaleDateString('en-GB')}<br>${now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true }).toLowerCase()}`;
+    }
+
+    function runSearch() {
+      const q = document.getElementById('siteSearch').value.toLowerCase().trim();
+      if (!q) return alert('Please type a keyword (e.g., latte, menu, promo, gallery, contact).');
+
+      const routes = [
+        { keys: ['menu', 'latte', 'mocha', 'coffee', 'pastry', 'pastries', 'product'], url: 'products.html' },
+        { keys: ['promo', 'discount', 'voucher', 'deal'], url: 'promotion.html' },
+        { keys: ['gallery', 'photo', 'video'], url: 'gallery.html' },
+        { keys: ['contact', 'book', 'table', 'location'], url: 'contact.html' },
+        { keys: ['about', 'team', 'history'], url: 'about.html' },
+        { keys: ['map', 'sitemap'], url: 'sitemap.html' },
+        { keys: ['home'], url: 'home.html' }
+      ];
+      const match = routes.find(r => r.keys.some(k => q.includes(k)));
+      if (!match) alert(`No exact match for "${q}". Redirecting to Site Map...`);
+      window.location.href = match ? match.url : 'sitemap.html';
+    }
+
+    document.querySelectorAll('.gallery img').forEach(img => {
+      img.onerror = function() {
+        if (this.src.includes('/Images/')) {
+          this.onerror = null;
+          this.src = this.src.replace('/Images/', '/images/');
+        }
+      };
+    });
+
+    setInterval(updateClock, 1000);
+    updateClock();
+    updateFloatingCount();
+  </script>
+
+</body>
+</html>

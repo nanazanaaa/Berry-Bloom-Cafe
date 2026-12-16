@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Berry Bloom Cafe | Contact Us</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="contact.css">
+</head>
+<body id="top">
+
+    <header class="navbar">
+        <div class="container nav-container">
+            
+            <div class="nav-left">
+                <div class="utility-bar">
+                    <div class="live-clock">
+                        <span id="clock">Loading...</span>
+                    </div>
+                </div>
+
+                <a href="index.html" class="logo">
+                    <svg class="brand-logo-svg" viewBox="0 0 100 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M48 102C48 76 52 50 66 22M52 72C42 64 34 58 28 52M54 54C64 46 72 42 80 38M50 84C38 80 28 80 20 82" stroke="#F4C9D6" stroke-width="3.2" stroke-linecap="round"/>
+                        <circle cx="42" cy="30" r="4" fill="#F4C9D6"/>
+                        <circle cx="49" cy="27" r="4" fill="#F4C9D6"/>
+                        <circle cx="46" cy="36" r="4" fill="#F4C9D6"/>
+                        <circle cx="38" cy="37" r="3.8" fill="#F4C9D6"/>
+                        <circle cx="26" cy="48" r="4.5" fill="#F4C9D6"/>
+                        <circle cx="34" cy="46" r="4.5" fill="#F4C9D6"/>
+                        <circle cx="22" cy="56" r="4.5" fill="#F4C9D6"/>
+                        <circle cx="30" cy="55" r="4.8" fill="#F4C9D6"/>
+                        <circle cx="37" cy="54" r="4.2" fill="#F4C9D6"/>
+                        <circle cx="27" cy="63" r="4.3" fill="#F4C9D6"/>
+                        <circle cx="76" cy="48" r="7" fill="#F4C9D6"/>
+                        <circle cx="87" cy="53" r="7" fill="#F4C9D6"/>
+                        <circle cx="83" cy="64" r="7" fill="#F4C9D6"/>
+                        <circle cx="71" cy="62" r="7" fill="#F4C9D6"/>
+                        <circle cx="79" cy="56" r="3.5" fill="#3E2723"/>
+                        <circle cx="62" cy="72" r="7.5" fill="#F4C9D6"/>
+                        <circle cx="74" cy="76" r="7.5" fill="#F4C9D6"/>
+                        <circle cx="71" cy="88" r="7.5" fill="#F4C9D6"/>
+                        <circle cx="58" cy="89" r="7.5" fill="#F4C9D6"/>
+                        <circle cx="54" cy="78" r="7.5" fill="#F4C9D6"/>
+                        <circle cx="64" cy="81" r="4" fill="#3E2723"/>
+                        <path d="M36 78C26 70 16 70 10 74C16 80 26 82 36 78Z" fill="#F4C9D6"/>
+                        <path d="M40 87C28 84 18 88 14 94C22 96 32 94 40 87Z" fill="#F4C9D6"/>
+                        <path d="M66 22C68 14 74 10 80 10C78 16 72 22 66 22Z" fill="#F4C9D6"/>
+                    </svg>
+
+                    <div class="logo-text">
+                        <span>BERRY</span>
+                        <span>BLOOM</span>
+                        <span>CAFE.</span>
+                    </div>
+                </a>
+            </div>
+
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="menu.html">Menu</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="promotion.html">Promotions</a>
+                <a href="contact.html" class="active">Contact</a>
+                <a href="sitemap.html">Site Map</a>
+            </nav>
+
+            <div class="nav-actions">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Search..." onkeyup="quickSearch(event)">
+                    <i class="fa-solid fa-magnifying-glass" onclick="executeSearch()" style="cursor: pointer;"></i>
+                </div>
+                <a href="menu.html" class="btn-order">
+                    <i class="fa-solid fa-cart-shopping"></i> Order Online
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-overlay">
+            <div class="container hero-content">
+                <div class="subtitle-wrapper">
+                    <span class="subtitle">CONTACT US</span>
+                    <span class="subtitle-line"></span>
+                </div>
+                <h1>We’d Love to<br>Hear From You! <i class="fa-regular fa-heart heart-doodle"></i></h1>
+                <p class="hero-desc">Have a question, feedback or just want to say hi?<br>We’re here for you!</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact-section container">
+        <div class="contact-grid">
+            
+            <div class="contact-info">
+                <h2 class="section-title">Get in Touch</h2>
+
+                <ul class="info-list">
+                    <li class="info-item">
+                        <div class="info-text">
+                            <h4>Our Location</h4>
+                            <p>38 Lebuh Pasar Besar, Kuala Lumpur City Centre,<br>
+                               50050 Kuala Lumpur, Federal Territory of Kuala Lumpur</p>
+                        </div>
+                    </li>
+
+                    <li class="info-item">
+                        <div class="info-text">
+                            <h4>Call Us</h4>
+                            <p>+60 3 1234 5678</p>
+                        </div>
+                    </li>
+
+                    <li class="info-item">
+                        <div class="info-text">
+                            <h4>Email Us</h4>
+                            <p>berrybloomcafe@gmail.com</p>
+                        </div>
+                    </li>
+
+                    <li class="info-item">
+                        <div class="info-text">
+                            <h4>Business Hours</h4>
+                            <p>Open everyday except Monday</p>
+                            <p>10.00 AM - 10.00 PM</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+                <img src="Images/Berry Bloom Cafe.jpeg"
+                     alt="Berry Bloom Cafe Storefront Image Map"
+                     usemap="#cafeMap"
+                     id="cafeStorefrontImg">
+
+                <map name="cafeMap">
+                    <area shape="rect"
+                          coords="350,170,920,340"
+                          href="https://www.google.com/maps"
+                          alt="About Berry Bloom Cafe"
+                          title="Location of Berry Bloom Cafe">
+                </map>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="faq-section container">
+        <div class="faq-box">
+            <div class="faq-top">
+                <div class="faq-heading">
+                    <span class="faq-badge"><i class="fa-solid fa-comment-dots"></i></span>
+                    <h3>Frequently Asked Questions</h3>
+                </div>
+            </div>
+
+            <ul class="faq-list">
+                <li class="faq-item">
+                    <details>
+                        <summary>
+                            <span>Do you offer takeaway?</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </summary>
+                        <p>Yes! All of our drinks and pastries are available for takeaway, or you can pre-order easily through our Order Online button.</p>
+                    </details>
+                </li>
+
+                <li class="faq-item">
+                    <details>
+                        <summary>
+                            <span>Are there any discounts available?</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </summary>
+                        <p>We offer a 10% student discount on weekdays and special seasonal bundles on our Promotions page.</p>
+                    </details>
+                </li>
+
+                <li class="faq-item">
+                    <details>
+                        <summary>
+                            <span>Can I make a reservation?</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </summary>
+                        <p>Walk-ins are always welcome! For groups of 5 or more, you can reserve a table via phone or by sending us a message below.</p>
+                    </details>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="message-section container">
+        <div class="form-card">
+            <div class="form-header">
+                <i class="fa-solid fa-mug-saucer"></i>
+                <div>
+                    <h3>Send Us a Message</h3>
+                    <p>Fill in the form below and we'll get back to you soon!</p>
+                </div>
+            </div>
+
+            <form action="#" method="POST" onsubmit="handleFormSubmit(event)">
+                <ol class="form-ordered-list">
+                    <li class="form-list-item">
+                        <label for="name">Name <span class="req">*</span></label>
+                        <div class="input-box">
+                            <input type="text" id="name" name="name" placeholder="Enter your name" required>
+                        </div>
+                    </li>
+
+                    <li class="form-list-item">
+                        <label for="email">Email <span class="req">*</span></label>
+                        <div class="input-box">
+                            <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                        </div>
+                    </li>
+
+                    <li class="form-list-item">
+                        <label for="subject">Subject <span class="req">*</span></label>
+                        <div class="input-box">
+                            <select id="subject" name="subject" required>
+                                <option value="" disabled selected>Select a subject</option>
+                                <option value="general">General Inquiry</option>
+                                <option value="reservation">Table Reservation</option>
+                                <option value="feedback">Customer Feedback</option>
+                                <option value="catering">Events & Catering</option>
+                            </select>
+                        </div>
+                    </li>
+
+                    <li class="form-list-item">
+                        <label for="message">Your Message <span class="req">*</span></label>
+                        <div class="input-box">
+                            <textarea id="message" name="message" rows="4" placeholder="Type your message here..." required></textarea>
+                        </div>
+                    </li>
+                </ol>
+
+                <div class="form-bottom">
+                    <label class="privacy-check">
+                        <input type="checkbox" required>
+                        <span>I agree to the <a href="#">privacy policy</a>.</span>
+                    </label>
+                    <button type="submit" class="btn-send">
+                        <i class="fa-solid fa-paper-plane"></i> Send Message
+                    </button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <section class="social-banner-section container">
+        <div class="social-banner">
+            <div class="banner-left">
+                <h2 class="script-heading">Let’s Stay Connected!</h2>
+                <span class="divider"></span>
+                <p>Follow us on our social media for the latest updates, special offers and more!</p>
+            </div>
+            <div class="banner-socials">
+                <a href="https://www.instagram.com/" target="_blank" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                <a href="https://www.facebook.com/" target="_blank" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="https://www.tiktok.com/" target="_blank" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container footer-wrapper">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <h3>BERRY BLOOM CAFE.</h3>
+                    <p>Brewing happiness, Blooming memories</p>
+                </div>
+                <div class="footer-links">
+                    <a href="index.html">Home</a>
+                    <a href="about.html">About</a>
+                    <a href="menu.html">Menu</a>
+                    <a href="gallery.html">Gallery</a>
+                    <a href="promotion.html">Promotions</a>
+                    <a href="contact.html">Contact</a>
+                    <a href="sitemap.html">Site Map</a>
+                </div>
+            </div>
+
+            <hr class="footer-divider">
+
+            <div class="footer-bottom">
+                <p>©2026 SITI ALEYEA, AQILAH FARZANA, UMAIRAH SOLEHAH, ARINAH NAQIBAH | UiTM STUDENT | CLASS: JSI1105A</p>
+                <a href="#top" class="back-to-top">↑ Back to Top</a>
+            </div>
+        </div>
+    </footer>
+
+    <div class="accessibility-panel" id="accessibilityPanel">
+
+        <button type="button"
+                class="accessibility-toggle"
+                onclick="toggleAccessibility()"
+                aria-expanded="false"
+                id="accessibilityToggle">
+            Accessibility Controls
+        </button>
+
+        <div class="accessibility-content hidden" id="accessibilityContent">
+
+            <h3>Display Settings</h3>
+
+            <button type="button" onclick="changeFontSize(1)">
+                A+ Increase Text
+            </button>
+
+            <button type="button" onclick="changeFontSize(-1)">
+                A- Decrease Text
+            </button>
+
+            <button type="button" onclick="toggleTextOnly()"
+                    id="textOnlyButton">
+                Text Only: OFF
+            </button>
+
+            <button type="button" onclick="resetAccessibility()">
+                ↻ Reset Settings
+            </button>
+
+        </div>
+
+    </div>
+
+    <script>
+        function updateClock() {
+            const now = new Date();
+            const dateStr = now.toLocaleDateString('en-GB', {
+                day: '2-digit',
+                month: '2-digit',
+                year: 'numeric'
+            });
+            const timeStr = now.toLocaleTimeString('en-GB', {
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit',
+                hour12: true
+            });
+            const clockEl = document.getElementById('clock');
+            if (clockEl) {
+                clockEl.innerHTML = `${dateStr}<br>${timeStr}`;
+            }
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        function resizeImageMap() {
+            const img = document.getElementById('cafeStorefrontImg');
+            const map = document.querySelector('map[name="cafeMap"]');
+            if (!img || !map) return;
+
+            const baseSize = 1000;
+            const scale = img.clientWidth / baseSize;
+
+            map.querySelectorAll('area').forEach(area => {
+                if (!area.dataset.originalCoords) {
+                    area.dataset.originalCoords = area.getAttribute('coords');
+                }
+                const scaledCoords = area.dataset.originalCoords
+                    .split(',')
+                    .map(coord => Math.round(Number(coord) * scale))
+                    .join(',');
+                area.setAttribute('coords', scaledCoords);
+            });
+        }
+        window.addEventListener('load', resizeImageMap);
+        window.addEventListener('resize', resizeImageMap);
+
+        let currentFontSize = 16;
+
+        function toggleAccessibility() {
+            const panel = document.getElementById('accessibilityPanel');
+            const content = document.getElementById('accessibilityContent');
+            const toggleBtn = document.getElementById('accessibilityToggle');
+
+            content.classList.toggle('hidden');
+            panel.classList.toggle('expanded');
+
+            const isExpanded = !content.classList.contains('hidden');
+            toggleBtn.setAttribute('aria-expanded', isExpanded);
+        }
+
+        function changeFontSize(step) {
+            currentFontSize += step * 2;
+            if (currentFontSize < 12) currentFontSize = 12;
+            if (currentFontSize > 24) currentFontSize = 24;
+            document.documentElement.style.fontSize = currentFontSize + 'px';
+        }
+
+        function toggleTextOnly() {
+            document.body.classList.toggle('text-only-mode');
+            const textOnlyBtn = document.getElementById('textOnlyButton');
+            if (document.body.classList.contains('text-only-mode')) {
+                textOnlyBtn.textContent = 'Text Only: ON';
+            } else {
+                textOnlyBtn.textContent = 'Text Only: OFF';
+            }
+        }
+
+        function resetAccessibility() {
+            currentFontSize = 16;
+            document.documentElement.style.fontSize = '16px';
+            document.body.classList.remove('text-only-mode');
+            document.getElementById('textOnlyButton').textContent = 'Text Only: OFF';
+        }
+
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            const userName = document.getElementById('name').value;
+            alert('Thank you, ' + userName + '! Your message has been sent to Berry Bloom Cafe.');
+            event.target.reset();
+        }
+
+        function executeSearch() {
+            const searchEl = document.getElementById('searchInput');
+            if (!searchEl) return;
+
+            const query = searchEl.value.toLowerCase().trim();
+            if (query === '') {
+                alert('Please type a keyword (e.g., latte, menu, promo, gallery, contact).');
+                return;
+            }
+
+            if (query.includes('menu') || query.includes('latte') || query.includes('coffee') || query.includes('pastry')) {
+                window.location.href = 'products.html';
+            } else if (query.includes('promo') || query.includes('discount')) {
+                window.location.href = 'promotion.html';
+            } else if (query.includes('gallery') || query.includes('photo')) {
+                window.location.href = 'gallery.html';
+            } else if (query.includes('about') || query.includes('team')) {
+                window.location.href = 'about.html';
+            } else if (query.includes('map') || query.includes('sitemap')) {
+                window.location.href = 'sitemap.html';
+            } else {
+                window.location.href = 'sitemap.html';
+            }
+        }
+
+        function quickSearch(e) {
+            if (e && e.key === 'Enter') {
+                executeSearch();
+            }
+        }
+    </script>
+
+</body>
+</html>

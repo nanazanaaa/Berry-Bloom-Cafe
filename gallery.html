@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Berry Bloom Cafe | Gallery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="gallery.css">
+</head>
+<body id="top">
+
+  <header class="navbar">
+    <div class="container nav-container">
+  
+      <div class="nav-left">
+        <div class="utility-bar">
+          <div class="live-clock">
+            <span id="clock">Loading...</span>
+          </div>
+        </div>
+
+        <a href="index.html" class="logo">
+          <svg class="brand-logo-svg" viewBox="0 0 100 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M48 102C48 76 52 50 66 22M52 72C42 64 34 58 28 52M54 54C64 46 72 42 80 38M50 84C38 80 28 80 20 82" stroke="#F4C9D6" stroke-width="3.2" stroke-linecap="round"/>
+            <circle cx="42" cy="30" r="4" fill="#F4C9D6"/>
+            <circle cx="49" cy="27" r="4" fill="#F4C9D6"/>
+            <circle cx="46" cy="36" r="4" fill="#F4C9D6"/>
+            <circle cx="38" cy="37" r="3.8" fill="#F4C9D6"/>
+            <circle cx="26" cy="48" r="4.5" fill="#F4C9D6"/>
+            <circle cx="34" cy="46" r="4.5" fill="#F4C9D6"/>
+            <circle cx="22" cy="56" r="4.5" fill="#F4C9D6"/>
+            <circle cx="30" cy="55" r="4.8" fill="#F4C9D6"/>
+            <circle cx="37" cy="54" r="4.2" fill="#F4C9D6"/>
+            <circle cx="27" cy="63" r="4.3" fill="#F4C9D6"/>
+            <circle cx="76" cy="48" r="7" fill="#F4C9D6"/>
+            <circle cx="87" cy="53" r="7" fill="#F4C9D6"/>
+            <circle cx="83" cy="64" r="7" fill="#F4C9D6"/>
+            <circle cx="71" cy="62" r="7" fill="#F4C9D6"/>
+            <circle cx="79" cy="56" r="3.5" fill="#3E2723"/>
+            <circle cx="62" cy="72" r="7.5" fill="#F4C9D6"/>
+            <circle cx="74" cy="76" r="7.5" fill="#F4C9D6"/>
+            <circle cx="71" cy="88" r="7.5" fill="#F4C9D6"/>
+            <circle cx="58" cy="89" r="7.5" fill="#F4C9D6"/>
+            <circle cx="54" cy="78" r="7.5" fill="#F4C9D6"/>
+            <circle cx="64" cy="81" r="4" fill="#3E2723"/>
+            <path d="M36 78C26 70 16 70 10 74C16 80 26 82 36 78Z" fill="#F4C9D6"/>
+            <path d="M40 87C28 84 18 88 14 94C22 96 32 94 40 87Z" fill="#F4C9D6"/>
+            <path d="M66 22C68 14 74 10 80 10C78 16 72 22 66 22Z" fill="#F4C9D6"/>
+          </svg>
+
+          <div class="logo-text">
+            <span>BERRY</span>
+            <span>BLOOM</span>
+            <span>CAFE.</span>
+          </div>
+        </a>
+      </div>
+
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="menu.html">Menu</a>
+        <a href="gallery.html" class="active">Gallery</a>
+        <a href="promotion.html">Promotions</a>
+        <a href="contact.html">Contact</a>
+        <a href="sitemap.html">Site ,ap</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="search-box">
+          <input type="text" id="searchInput" placeholder="Search..." onkeyup="quickSearch(event)">
+          <i class="fa-solid fa-magnifying-glass" onclick="executeSearch()" style="cursor: pointer;"></i>
+        </div>
+        <a href="menu.html" class="btn-order">
+          <i class="fa-solid fa-cart-shopping"></i> Order Online
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div class="page-wrapper">
+    <main class="main-box">
+
+      <div class="gallery-header">
+        <p class="eyebrow">&bull; VISUAL MOMENTS &bull;</p>
+        <h2>Inside Berry Bloom</h2>
+        <p>Click on any photo to view details, or filter by category below.</p>
+      </div>
+
+      <div class="filter-buttons">
+        <button class="filter-btn active" onclick="filterGallery('all', this)">All Photos</button>
+        <button class="filter-btn" onclick="filterGallery('coffee', this)">Signature Coffee</button>
+        <button class="filter-btn" onclick="filterGallery('pastry', this)">Artisanal Pastries</button>
+        <button class="filter-btn" onclick="filterGallery('ambience', this)">Cafe Ambience</button>
+      </div>
+
+      <div class="gallery-grid">
+        <div class="gallery-item" data-category="ambience" onclick="openLightbox(this)">
+          <img src="Images/BB luar.jpeg" alt="Berry Bloom Storefront">
+          <div class="overlay-caption">
+            <h4>Berry Bloom Storefront</h4>
+            <p>Our signature blush awning and cozy al-fresco seating welcoming you in.</p>
+          </div>
+        </div>
+
+        <div class="gallery-item" data-category="pastry" onclick="openLightbox(this)">
+          <img src="Images/best seller BB.jpg" alt="Mixed Berry Cream Danish">
+          <div class="overlay-caption">
+            <h4>Mixed Berry Cream Danish</h4>
+            <p>Flaky golden puff pastry topped with vanilla cream, fresh strawberries, blueberries &amp; blackberries.</p>
+          </div>
+        </div>
+
+        <div class="gallery-item" data-category="ambience" onclick="openLightbox(this)">
+          <img src="Images/BB dalam.jpeg" alt="Cozy Lounge & Bar">
+          <div class="overlay-caption">
+            <h4>Cozy Lounge &amp; Bar</h4>
+            <p>Warm espresso tones and soft blush accents designed for studying or relaxing.</p>
+          </div>
+        </div>
+
+        <div class="gallery-item" data-category="ambience" onclick="openLightbox(this)">
+          <img src="Images/rinah sedeng.jpeg" alt="Warm Cafe Hospitality">
+          <div class="overlay-caption">
+            <h4>Warm Cafe Hospitality</h4>
+            <p>Always open with a warm smile&mdash;step inside our cozy neighborhood coffee sanctuary.</p>
+          </div>
+        </div>
+
+        <div class="gallery-item" data-category="coffee" onclick="openLightbox(this)">
+          <img src="Images/bb drink bestseller.jpeg" alt="Toasted Marshmallow Mocha">
+          <div class="overlay-caption">
+            <h4>Toasted Marshmallow Mocha</h4>
+            <p>Velvety signature hot chocolate espresso crowned with caramelized toasted marshmallows.</p>
+          </div>
+        </div>
+
+        <div class="gallery-item" data-category="coffee" onclick="openLightbox(this)">
+          <img src="Images/nana barista bb.webp" alt="Handcrafted Pour-Over Brew">
+          <div class="overlay-caption">
+            <h4>Handcrafted Pour-Over Brew</h4>
+            <p>Precision V60 manual brewing to bring out the brightest floral notes in every cup.</p>
+          </div>
+        </div>
+      </div>
+
+      <hr class="section-line">
+
+      <section class="video-section">
+        <h3>Behind the Bar: Brewing &amp; Cafe Tour</h3>
+        <p>Experience the calming atmosphere of Berry Bloom Cafe in motion.</p>
+        <div class="video-container">
+          <video controls preload="metadata">
+            <source src="Media/video.mp4" type="video/mp4">
+            Your browser does not support the video.
+          </video>
+        </div>
+        <p style="margin-top: 10px; font-size: 0.82rem; font-style: italic; color: #5D4037;">
+          Video &copy; Original Owner. Used for educational purposes only.
+        </p>
+      </section>
+
+    </main>
+  </div>
+
+  <div id="lightboxModal" class="lightbox" onclick="closeLightbox()">
+    <span class="close-btn">&times;</span>
+    <div class="lightbox-content" onclick="event.stopPropagation()">
+      <img id="lightboxImg" src="" alt="Enlarged Cafe Photo">
+      <h3 id="lightboxTitle"></h3>
+      <p id="lightboxDesc"></p>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-wrapper">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <h3>BERRY BLOOM CAFE.</h3>
+          <p>Brewing Happiness, Blooming memories</p>
+        </div>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="menu.html">Menu</a>
+          <a href="gallery.html">Gallery</a>
+          <a href="promotion.html">Promotions</a>
+          <a href="contact.html">Contact</a>
+          <a href="sitemap.html">Site Map</a>
+        </div>
+      </div>
+
+      <hr class="footer-divider">
+
+      <div class="footer-bottom">
+        <p>&copy;2026 Siti Aleyea, Aqilah Farzana, Umairah Solehah, Arinah Naqibah | UiTM Student | Class: JSI1105A</p>
+        <p>Date Created: 1 December 2026 | Last Updated: 15 December 2026 | Data Collected: December 2026</p>
+        <a href="#top" class="back-to-top">&#8593; Back to Top</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="accessibility-panel" id="accessibilityPanel">
+    <button type="button"
+            class="accessibility-toggle"
+            onclick="toggleAccessibility()"
+            aria-expanded="false"
+            id="accessibilityToggle">
+      Accessibility Controls
+    </button>
+
+    <div class="accessibility-content hidden" id="accessibilityContent">
+      <h3>Display Settings</h3>
+
+      <button type="button" onclick="changeFontSize(1)">
+        A+ Increase Text
+      </button>
+
+      <button type="button" onclick="changeFontSize(-1)">
+        A- Decrease Text
+      </button>
+
+      <button type="button" onclick="toggleTextOnly()" id="textOnlyButton">
+        Text Only: OFF
+      </button>
+
+      <button type="button" onclick="resetAccessibility()">
+        &#8635; Reset Settings
+      </button>
+    </div>
+  </div>
+
+  <script>
+    let currentFontSize = 16;
+
+    function toggleAccessibility() {
+      const panel = document.getElementById('accessibilityPanel');
+      const content = document.getElementById('accessibilityContent');
+      const toggleBtn = document.getElementById('accessibilityToggle');
+
+      content.classList.toggle('hidden');
+      panel.classList.toggle('expanded');
+
+      const isExpanded = !content.classList.contains('hidden');
+      toggleBtn.setAttribute('aria-expanded', isExpanded);
+    }
+
+    function changeFontSize(step) {
+      currentFontSize += step * 2;
+      if (currentFontSize < 12) currentFontSize = 12;
+      if (currentFontSize > 24) currentFontSize = 24;
+      document.documentElement.style.fontSize = currentFontSize + 'px';
+    }
+
+    function toggleTextOnly() {
+      document.body.classList.toggle('text-only-mode');
+      const textOnlyBtn = document.getElementById('textOnlyButton');
+      if (document.body.classList.contains('text-only-mode')) {
+        textOnlyBtn.textContent = 'Text Only: ON';
+      } else {
+        textOnlyBtn.textContent = 'Text Only: OFF';
+      }
+    }
+
+    function resetAccessibility() {
+      currentFontSize = 16;
+      document.documentElement.style.fontSize = '16px';
+      document.body.classList.remove('text-only-mode');
+      document.getElementById('textOnlyButton').textContent = 'Text Only: OFF';
+    }
+
+    function updateClock() {
+      const now = new Date();
+      const dateStr = now.toLocaleDateString('en-GB', {
+        day: '2-digit',
+        month: '2-digit',
+        year: 'numeric'
+      });
+      const timeStr = now.toLocaleTimeString('en-GB', {
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: true
+      });
+      const clockEl = document.getElementById('clock');
+      if (clockEl) {
+        clockEl.innerHTML = `${dateStr}<br>${timeStr}`;
+      }
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    function executeSearch() {
+      const searchEl = document.getElementById('searchInput');
+      if (!searchEl) return;
+
+      const query = searchEl.value.toLowerCase().trim();
+      if (query === '') {
+        alert('Please type a keyword (e.g., latte, menu, promo, gallery, contact).');
+        return;
+      }
+
+      if (query.includes('menu') || query.includes('latte') || query.includes('mocha') || query.includes('coffee') || query.includes('pastry') || query.includes('product')) {
+        window.location.href = 'products.html';
+      } else if (query.includes('promo') || query.includes('discount') || query.includes('voucher') || query.includes('deal')) {
+        window.location.href = 'promotion.html';
+      } else if (query.includes('gallery') || query.includes('photo') || query.includes('video')) {
+        window.location.href = 'gallery.html';
+      } else if (query.includes('contact') || query.includes('book') || query.includes('table') || query.includes('location')) {
+        window.location.href = 'contact.html';
+      } else if (query.includes('about') || query.includes('team') || query.includes('history')) {
+        window.location.href = 'about.html';
+      } else if (query.includes('map') || query.includes('sitemap')) {
+        window.location.href = 'sitemap.html';
+      } else if (query.includes('home')) {
+        window.location.href = 'home.html';
+      } else {
+        alert('No exact match for "' + query + '". Redirecting to Site Map...');
+        window.location.href = 'sitemap.html';
+      }
+    }
+
+    function quickSearch(e) {
+      if (e && e.key === 'Enter') {
+        executeSearch();
+      }
+    }
+
+    function filterGallery(category, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const items = document.querySelectorAll('.gallery-item');
+      items.forEach(item => {
+        if (category === 'all' || item.getAttribute('data-category') === category) {
+          item.style.display = 'flex';
+        } else {
+          item.style.display = 'none';
+        }
+      });
+    }
+
+    function openLightbox(element) {
+      const imgSrc = element.querySelector('img').src;
+      const title = element.querySelector('h4').innerText;
+      const desc = element.querySelector('p').innerText;
+
+      document.getElementById('lightboxImg').src = imgSrc;
+      document.getElementById('lightboxTitle').innerText = title;
+      document.getElementById('lightboxDesc').innerText = desc;
+      document.getElementById('lightboxModal').style.display = 'flex';
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightboxModal').style.display = 'none';
+    }
+  </script>
+</body>
+</html>

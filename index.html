@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Berry Bloom Cafe | Home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="home.css">
+</head>
+<body id="top">
+
+  <audio id="bgMusic" loop>
+    <source src="Media/Tulus - Teh Hijau.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+
+  <header class="navbar">
+    <div class="nav-container">
+      
+      <div class="nav-left">
+        <div class="utility-bar">
+          <div class="live-clock">
+            <span id="clock">Loading...</span>
+          </div>
+        </div>
+
+        <a href="index.html" class="logo">
+          <svg class="brand-logo-svg" viewBox="0 0 100 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M48 102C48 76 52 50 66 22M52 72C42 64 34 58 28 52M54 54C64 46 72 42 80 38M50 84C38 80 28 80 20 82" stroke="#F4C9D6" stroke-width="3.2" stroke-linecap="round"/>
+            <circle cx="42" cy="30" r="4" fill="#F4C9D6"/>
+            <circle cx="49" cy="27" r="4" fill="#F4C9D6"/>
+            <circle cx="46" cy="36" r="4" fill="#F4C9D6"/>
+            <circle cx="38" cy="37" r="3.8" fill="#F4C9D6"/>
+            <circle cx="26" cy="48" r="4.5" fill="#F4C9D6"/>
+            <circle cx="34" cy="46" r="4.5" fill="#F4C9D6"/>
+            <circle cx="22" cy="56" r="4.5" fill="#F4C9D6"/>
+            <circle cx="30" cy="55" r="4.8" fill="#F4C9D6"/>
+            <circle cx="37" cy="54" r="4.2" fill="#F4C9D6"/>
+            <circle cx="27" cy="63" r="4.3" fill="#F4C9D6"/>
+            <circle cx="76" cy="48" r="7" fill="#F4C9D6"/>
+            <circle cx="87" cy="53" r="7" fill="#F4C9D6"/>
+            <circle cx="83" cy="64" r="7" fill="#F4C9D6"/>
+            <circle cx="71" cy="62" r="7" fill="#F4C9D6"/>
+            <circle cx="79" cy="56" r="3.5" fill="#3E2723"/>
+            <circle cx="62" cy="72" r="7.5" fill="#F4C9D6"/>
+            <circle cx="74" cy="76" r="7.5" fill="#F4C9D6"/>
+            <circle cx="71" cy="88" r="7.5" fill="#F4C9D6"/>
+            <circle cx="58" cy="89" r="7.5" fill="#F4C9D6"/>
+            <circle cx="54" cy="78" r="7.5" fill="#F4C9D6"/>
+            <circle cx="64" cy="81" r="4" fill="#3E2723"/>
+            <path d="M36 78C26 70 16 70 10 74C16 80 26 82 36 78Z" fill="#F4C9D6"/>
+            <path d="M40 87C28 84 18 88 14 94C22 96 32 94 40 87Z" fill="#F4C9D6"/>
+            <path d="M66 22C68 14 74 10 80 10C78 16 72 22 66 22Z" fill="#F4C9D6"/>
+          </svg>
+
+          <div class="logo-text">
+            <span>BERRY</span>
+            <span>BLOOM</span>
+            <span>CAFE.</span>
+          </div>
+        </a>
+      </div>
+
+      <nav class="nav-links">
+        <a href="index.html" class="active">Home</a>
+        <a href="about.html">About</a>
+        <a href="menu.html">Menu</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="promotion.html">Promotions</a>
+        <a href="contact.html">Contact</a>
+        <a href="sitemap.html">Site Map</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="search-box">
+          <input type="text" id="siteSearch" placeholder="Search..." onkeyup="handleSearch(event)">
+          <i class="fa-solid fa-magnifying-glass" onclick="runSearch()" style="cursor: pointer;"></i>
+        </div>
+
+        <button type="button" id="musicBtn" class="btn-music" onclick="toggleMusic()" title="Play/Pause Cafe Lounge Music">
+          <i id="musicIcon" class="fa-solid fa-play"></i>
+          <span id="musicLabel">Cafe Vibes</span>
+        </button>
+
+        <a href="menu.html" class="btn-order">
+          <i class="fa-solid fa-cart-shopping"></i> Order Online
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <h1>
+        Where Bold Espresso<sup>&trade;</sup><br>
+        Meets <u><abbr title="Berry Bloom Signature Cafe"><span style="color: #d5478e;">Berry</span> Bloom</abbr></u>
+      </h1>
+      <p>Handcrafted specialty coffee &amp; artisanal pastries, brewed daily with love.</p>
+      <a href="menu.html" class="btn-pink-pill">Explore Our Menu &rarr;</a>
+    </div>
+  </section>
+
+  <section class="featured-section">
+    <div class="container">
+      <h2>Featured Favorites</h2>
+
+      <div class="featured-showcase">
+        <div class="side-photo">
+          <img src="Images/bg removed flower.png" alt="Berry Bloom Cafe Left Showcase">
+        </div>
+
+        <div class="card-grid">
+          <div class="card" onclick="window.location.href='products.html'">
+            <img src="Images/rose latte.jpg" alt="Berry Bloom Rose Latte">
+            <div class="card-body">
+              <h3>Berry Bloom Rose Latte</h3>
+              <p>Rich espresso infused with organic rose, wild berry &amp; vanilla cream.</p>
+            </div>
+          </div>
+
+          <div class="card" onclick="window.location.href='products.html'">
+            <img src="Images/hot mocha bb.jpg" alt="Dark Mocha Truffle">
+            <div class="card-body">
+              <h3>Dark Mocha Truffle</h3>
+              <p>Single-origin dark chocolate melted into double-shot espresso.</p>
+            </div>
+          </div>
+
+          <div class="card" onclick="window.location.href='products.html'">
+            <img src="Images/best seller BB.jpg" alt="Artisanal Berry Pastries">
+            <div class="card-body">
+              <h3>Artisanal Berry Pastries</h3>
+              <p>Freshly baked buttery croissants filled with mixed berry compote.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="side-photo">
+          <img src="Images/bg removed flower.png" alt="Berry Bloom Cafe Right Showcase">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-wrapper">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <h3>BERRY BLOOM CAFE.</h3>
+          <p>Brewing Happiness, Blooming memories</p>
+        </div>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="menu.html">Menu</a>
+          <a href="gallery.html">Gallery</a>
+          <a href="promotion.html">Promotions</a>
+          <a href="contact.html">Contact</a>
+          <a href="sitemap.html">Site Map</a>
+        </div>
+      </div>
+
+      <hr class="footer-divider">
+
+      <div class="footer-bottom">
+        <p>&copy;2026 Siti Aleyea, Aqilah Farzana, Umairah Solehah, Arinah Naqibah | UiTM Student | Class: JSI1105A</p>
+        <p>Date Created: 1 December 2026 | Last Updated: 15 December 2026 | Data Collected: December 2026</p>
+        <a href="#top" class="back-to-top">&#8593; Back to Top</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="accessibility-panel" id="accessibilityPanel">
+    <button type="button"
+            class="accessibility-toggle"
+            onclick="toggleAccessibility()"
+            aria-expanded="false"
+            id="accessibilityToggle">
+      Accessibility Controls
+    </button>
+
+    <div class="accessibility-content hidden" id="accessibilityContent">
+      <h3>Display Settings</h3>
+
+      <button type="button" onclick="changeFontSize(1)">
+        A+ Increase Text
+      </button>
+
+      <button type="button" onclick="changeFontSize(-1)">
+        A- Decrease Text
+      </button>
+
+      <button type="button" onclick="toggleTextOnly()" id="textOnlyButton">
+        Text Only: OFF
+      </button>
+
+      <button type="button" onclick="resetAccessibility()">
+        &#8635; Reset Settings
+      </button>
+    </div>
+  </div>
+
+  <script>
+    let currentFontSize = 16;
+
+    function toggleAccessibility() {
+      const panel = document.getElementById('accessibilityPanel');
+      const content = document.getElementById('accessibilityContent');
+      const toggleBtn = document.getElementById('accessibilityToggle');
+
+      content.classList.toggle('hidden');
+      panel.classList.toggle('expanded');
+
+      const isExpanded = !content.classList.contains('hidden');
+      toggleBtn.setAttribute('aria-expanded', isExpanded);
+    }
+
+    function changeFontSize(step) {
+      currentFontSize += step * 2;
+      if (currentFontSize < 12) currentFontSize = 12;
+      if (currentFontSize > 24) currentFontSize = 24;
+      document.documentElement.style.fontSize = currentFontSize + 'px';
+    }
+
+    function toggleTextOnly() {
+      document.body.classList.toggle('text-only-mode');
+      const textOnlyBtn = document.getElementById('textOnlyButton');
+      if (document.body.classList.contains('text-only-mode')) {
+        textOnlyBtn.textContent = 'Text Only: ON';
+      } else {
+        textOnlyBtn.textContent = 'Text Only: OFF';
+      }
+    }
+
+    function resetAccessibility() {
+      currentFontSize = 16;
+      document.documentElement.style.fontSize = '16px';
+      document.body.classList.remove('text-only-mode');
+      document.getElementById('textOnlyButton').textContent = 'Text Only: OFF';
+    }
+
+    function updateClock() {
+      const now = new Date();
+      const dateStr = now.toLocaleDateString('en-GB');
+      const timeStr = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true }).toLowerCase();
+      document.getElementById('clock').innerHTML = dateStr + '<br>' + timeStr;
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    function toggleMusic() {
+      const audio = document.getElementById('bgMusic');
+      const icon = document.getElementById('musicIcon');
+      const label = document.getElementById('musicLabel');
+      const btn = document.getElementById('musicBtn');
+
+      if (audio.paused) {
+        audio.play();
+        icon.className = 'fa-solid fa-pause';
+        label.textContent = 'Pause';
+        btn.classList.add('playing');
+      } else {
+        audio.pause();
+        icon.className = 'fa-solid fa-play';
+        label.textContent = 'Cafe Vibes';
+        btn.classList.remove('playing');
+      }
+    }
+
+    function runSearch() {
+      const query = document.getElementById('siteSearch').value.toLowerCase().trim();
+      if (query === '') {
+        alert('Please type a keyword (e.g., latte, menu, promo, gallery, contact).');
+        return;
+      }
+
+      if (query.includes('menu') || query.includes('latte') || query.includes('mocha') || query.includes('coffee') || query.includes('pastry') || query.includes('product')) {
+        window.location.href = 'products.html';
+      } else if (query.includes('promo') || query.includes('discount') || query.includes('voucher') || query.includes('deal')) {
+        window.location.href = 'promotion.html';
+      } else if (query.includes('gallery') || query.includes('photo') || query.includes('video')) {
+        window.location.href = 'gallery.html';
+      } else if (query.includes('contact') || query.includes('book') || query.includes('table') || query.includes('location')) {
+        window.location.href = 'contact.html';
+      } else if (query.includes('about') || query.includes('team') || query.includes('history')) {
+        window.location.href = 'about.html';
+      } else if (query.includes('map') || query.includes('sitemap')) {
+        window.location.href = 'sitemap.html';
+      } else if (query.includes('home')) {
+        window.location.href = 'home.html';
+      } else {
+        alert('No exact match for "' + query + '". Redirecting to Site Map...');
+        window.location.href = 'sitemap.html';
+      }
+    }
+
+    function handleSearch(event) {
+      if (event.key === 'Enter') {
+        runSearch();
+      }
+    }
+  </script>
+
+</body>
+</html>
