@@ -286,6 +286,36 @@ body {
   gap: 12px;
 }
 
+.cashier-notice {
+  background-color: #f7f2e8;
+  border: 1.5px dashed #a58a60;
+  border-radius: 14px;
+  padding: 26px 20px;
+  text-align: center;
+  margin-top: 8px;
+}
+
+.cashier-notice i {
+  font-size: 38px;
+  color: #655337;
+  margin-bottom: 12px;
+}
+
+.cashier-notice h4 {
+  font-family: Georgia, serif;
+  font-size: 19px;
+  color: #3E2723;
+  margin: 0 0 8px;
+}
+
+.cashier-notice p {
+  font-family: 'Plus Jakarta Sans', Arial, sans-serif;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #514333;
+  margin: 0;
+}
+
 .checkbox-label {
   display: flex !important;
   align-items: center;
